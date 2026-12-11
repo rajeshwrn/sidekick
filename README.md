@@ -16,6 +16,7 @@
   <img src="https://img.shields.io/badge/RAM-50–80%20MB-brightgreen" alt="Low RAM"/>
   <img src="https://img.shields.io/badge/telemetry-none-9f9f9f" alt="No telemetry"/>
   <img src="https://img.shields.io/badge/data-100%25_local-blue" alt="Local-first"/>
+  <img src="https://img.shields.io/badge/license-MIT-lightgrey" alt="License: MIT"/>
 </p>
 
 ---
@@ -152,5 +153,7 @@ protected), and everyone is expected to follow the
 [Code of Conduct](.github/CODE_OF_CONDUCT.md).
 
 <p align="center">
-  <sub>Built with Swift &amp; EventKit · no cloud, no telemetry, no fuss.</sub>
+  <sub>Built with Swift &amp; EventKit · no cloud, no telemetry, no fuss ·
+  <a href="LICENSE">MIT licensed</a> ·
+  <a href="SECURITY.md">security policy</a></sub>
 </p>
