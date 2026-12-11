@@ -129,6 +129,7 @@ final class AppState: ObservableObject {
         await syncNow()
         refreshMeetings()
         refreshNotes()
+        runCleanupIfNeeded()
         Log.info("Bootstrap complete. Calendars: \(calendars.count), granted: \(calendarGranted), FDA: \(notifDBOK == true)")
         for c in calendars {
             Log.info("  calendar [\(c.side?.rawValue ?? "unassigned")] source=\(c.source) title=\(c.title)")
@@ -214,6 +215,7 @@ final class AppState: ObservableObject {
             try? await Task.sleep(nanoseconds: 60 * 1_000_000_000)
             if Task.isCancelled { return }
             refreshMeetings()
+            runCleanupIfNeeded()   // no-op unless 24 h passed
         }
     }
 
@@ -549,6 +551,25 @@ final class AppState: ObservableObject {
     func deleteChecklistItem(_ itemID: Int) {
         db.deleteChecklistItem(itemID)
         refreshNotes()
+    }
+
+    // MARK: - Local-data auto-cleanup
+
+    /// Deletes captured local data older than the configured retention,
+    /// at most once per day (or immediately when `force`).
+    func runCleanupIfNeeded(force: Bool = false) {
+        guard settings.autoClean else { return }
+        let now = Date().timeIntervalSince1970
+        if !force,
+           let last = db.kv("lastCleanup").flatMap(Double.init),
+           now - last < 86_400 { return }
+        db.setKV("lastCleanup", String(now))
+        let cutoff = Date(timeIntervalSinceNow: -Double(settings.retentionDays) * 86_400)
+        let removed = db.cleanup(before: cutoff)
+        if removed > 0 {
+            Log.info("Auto-cleanup removed \(removed) rows older than \(settings.retentionDays) days")
+            refreshNotes()
+        }
     }
 
     func setChecklistDone(_ itemID: Int, done: Bool) {

@@ -190,6 +190,25 @@ struct SettingsView: View {
                     .font(.caption).foregroundStyle(.secondary)
             }
 
+            Section("Local data cleanup") {
+                Toggle("Auto-clean old captured data", isOn: Binding(
+                    get: { state.settings.autoClean },
+                    set: { on in
+                        state.settings.autoClean = on
+                        state.persist()
+                        if on { state.runCleanupIfNeeded(force: true) }
+                    }
+                ))
+                Picker("Keep data for", selection: bindingFor(\.retentionDays)) {
+                    Text("7 days").tag(7)
+                    Text("30 days").tag(30)
+                    Text("90 days").tag(90)
+                    Text("1 year").tag(365)
+                }
+                Text("When enabled, captured notifications, notes, checklists and sync logs older than the retention are deleted from the local database. Calendar events are never deleted.")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
+
             Section("System") {
                 Toggle("Launch Sidekick at login", isOn: Binding(
                     get: { state.settings.launchAtLogin },

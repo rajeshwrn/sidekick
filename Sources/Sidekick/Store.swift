@@ -246,6 +246,34 @@ final class SidekickDB {
         run("DELETE FROM notes WHERE id = ?", [id])
     }
 
+    /// Deletes captured data older than `cutoff`; returns rows removed.
+    /// Calendar events live in EventKit, not here, and are never touched.
+    func cleanup(before cutoff: Date) -> Int {
+        let ts = cutoff.timeIntervalSince1970
+        let notifs = rows("SELECT COUNT(*) AS c FROM notifications WHERE ts < ?", [ts])
+            .first?["c"] as? Int ?? 0
+        let oldNoteIDs = rows("SELECT id FROM notes WHERE ts < ?", [ts])
+            .compactMap { $0["id"] as? Int }
+        var items = 0
+        var notes = rows("SELECT COUNT(*) AS c FROM notes WHERE ts < ?", [ts])
+            .first?["c"] as? Int ?? 0
+        if !oldNoteIDs.isEmpty {
+            let placeholders = oldNoteIDs.map { _ in "?" }.joined(separator: ",")
+            items = rows("SELECT COUNT(*) AS c FROM checklist WHERE note_id IN (\(placeholders))",
+                         oldNoteIDs.map { $0 as Any? })
+                .first?["c"] as? Int ?? 0
+            run("DELETE FROM checklist WHERE note_id IN (\(placeholders))",
+                oldNoteIDs.map { $0 as Any? })
+        }
+        let logs = rows("SELECT COUNT(*) AS c FROM sync_log WHERE ts < ?", [ts])
+            .first?["c"] as? Int ?? 0
+        run("DELETE FROM notifications WHERE ts < ?", [ts])
+        run("DELETE FROM notes WHERE ts < ?", [ts])
+        run("DELETE FROM sync_log WHERE ts < ?", [ts])
+        if notes == 0 { notes = oldNoteIDs.count }
+        return notifs + items + notes + logs
+    }
+
     func notes(search: String = "", appFilter: String? = nil, limit: Int = 200) -> [NoteRow] {
         var sql = "SELECT * FROM notes WHERE 1=1"
         var bindings: [Any?] = []
