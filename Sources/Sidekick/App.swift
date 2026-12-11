@@ -46,9 +46,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
         UNUserNotificationCenter.current().delegate = self
         Task { @MainActor in
             AppState.shared?.start()
-            // Menu-bar-only apps have no dock icon; open the main window on
-            // launch so the app is discoverable. Small delay so the scene
-            // views (and their openWindow environment) are installed first.
+            // Bring the app (and its Dock icon) forward on launch so the main
+            // window is visible right away. Small delay so the scene views
+            // (and their openWindow environment) are installed first.
             try? await Task.sleep(nanoseconds: 500_000_000)
             NSApp.activate(ignoringOtherApps: true)
             NotificationCenter.default.post(name: .sidekickOpenMain, object: nil)
