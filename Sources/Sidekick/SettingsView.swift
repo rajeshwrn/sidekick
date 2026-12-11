@@ -18,6 +18,7 @@ struct SettingsView: View {
     @State private var morningText = ""
     @State private var eveningText = ""
     @State private var timeError: String? = nil
+    @State private var showTZSheet = false
 
     var body: some View {
         Form {
@@ -63,6 +64,38 @@ struct SettingsView: View {
                 }
                 Text("All meetings are listed regardless of whether you accepted them.")
                     .font(.caption).foregroundStyle(.secondary)
+            }
+
+            Section("Display timezones") {
+                ForEach(state.settings.tzOptions, id: \.self) { id in
+                    HStack {
+                        Image(systemName: id.isEmpty ? "desktopcomputer" : "globe")
+                            .foregroundStyle(.secondary)
+                        Text(TZOption.label(for: id))
+                        Spacer()
+                        Text(TZOption(id: id).abbrev)
+                            .font(.caption).foregroundStyle(.secondary)
+                        Button {
+                            state.removeTZOption(id)
+                        } label: {
+                            Image(systemName: "minus.circle.fill")
+                        }
+                        .buttonStyle(.borderless)
+                        .foregroundStyle(.red.opacity(0.8))
+                        .disabled(state.settings.tzOptions.count <= 1)
+                        .help("Remove from the popover switcher")
+                    }
+                }
+                Button {
+                    showTZSheet = true
+                } label: {
+                    Label("Add timezone…", systemImage: "plus.circle")
+                }
+                Text("Zones offered by the globe button in the menu popover. Default: system time only.")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
+            .sheet(isPresented: $showTZSheet) {
+                TZAddSheet(isPresented: $showTZSheet)
             }
 
             Section("Calendar sync") {
@@ -142,6 +175,52 @@ struct SettingsView: View {
             get: { state.settings[keyPath: keyPath] },
             set: { state.settings[keyPath: keyPath] = $0; state.persist() }
         )
+    }
+
+    // MARK: - Timezone picker
+
+    private struct TZAddSheet: View {
+        @EnvironmentObject var state: AppState
+        @Binding var isPresented: Bool
+        @State private var query = ""
+
+        private var matches: [String] {
+            TimeZone.knownTimeZoneIdentifiers
+                .filter { !state.settings.tzOptions.contains($0) }
+                .filter { query.isEmpty || $0.lowercased().contains(query.lowercased()) }
+                .sorted()
+        }
+
+        var body: some View {
+            VStack(alignment: .leading, spacing: 12) {
+                Text("Add timezone").font(.headline)
+                TextField("Search zones (e.g. Kolkata)…", text: $query)
+                    .textFieldStyle(.roundedBorder)
+                List {
+                    ForEach(matches.prefix(300), id: \.self) { id in
+                        Button {
+                            state.addTZOption(id)
+                            isPresented = false
+                        } label: {
+                            HStack {
+                                Text(TZOption.label(for: id))
+                                Spacer()
+                                Text(TZOption(id: id).abbrev)
+                                    .font(.caption).foregroundStyle(.secondary)
+                            }
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+                HStack {
+                    Spacer()
+                    Button("Done") { isPresented = false }
+                        .keyboardShortcut(.cancelAction)
+                }
+            }
+            .padding(16)
+            .frame(width: 420, height: 480)
+        }
     }
 
     private func commitTimes() {

@@ -75,14 +75,14 @@ struct MenuView: View {
 
     private var timezoneButton: some View {
         Menu {
-            ForEach(DisplayTZ.allCases) { tz in
+            ForEach(state.tzOptionsList) { tz in
                 Button {
-                    state.setDisplayTimeZone(tz)
+                    state.setDisplayTimeZone(tz.id)
                 } label: {
                     Label {
                         Text(tz.title)
                     } icon: {
-                        if tz == state.displayTZ { Image(systemName: "checkmark") }
+                        if tz.id == state.displayTZ.id { Image(systemName: "checkmark") }
                     }
                 }
             }
