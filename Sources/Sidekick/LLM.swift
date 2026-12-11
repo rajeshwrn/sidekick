@@ -21,21 +21,36 @@ struct LLMClient {
 
     // MARK: - Health
 
-    func health() async -> (ok: Bool, detail: String) {
+    func health() async -> (ok: Bool, detail: String, models: [String]) {
         guard let url = URL(string: baseURL.trimmingTrailingSlash() + "/v1/models") else {
-            return (false, "Invalid base URL")
+            return (false, "Invalid base URL", [])
         }
         do {
             let (data, resp) = try await awaitWithHardTimeout(URLRequest(url: url))
-            if let http = resp as? HTTPURLResponse, http.statusCode == 200 {
-                let obj = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any]
-                let models = (obj?["data"] as? [[String: Any]])?.compactMap { $0["id"] as? String } ?? []
-                let detail = models.isEmpty ? "Server up." : "Server up. Models: \(models.joined(separator: ", "))"
-                return (true, detail)
+            guard let http = resp as? HTTPURLResponse, http.statusCode == 200 else {
+                return (false, "HTTP \((resp as? HTTPURLResponse)?.statusCode ?? -1)", [])
             }
-            return (false, "HTTP \((resp as? HTTPURLResponse)?.statusCode ?? -1)")
+            let obj = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any]
+            let models = (obj?["data"] as? [[String: Any]])?.compactMap { $0["id"] as? String } ?? []
+            let detail = models.isEmpty
+                ? "Server up (no models listed)."
+                : "Server up. Models: \(models.joined(separator: ", "))"
+            return (true, detail, models)
         } catch {
-            return (false, error.localizedDescription)
+            return (false, error.localizedDescription, [])
+        }
+    }
+
+    /// Model ids served by an OpenAI-compatible server (`GET /v1/models`).
+    func models() async -> [String] {
+        guard let url = URL(string: baseURL.trimmingTrailingSlash() + "/v1/models") else { return [] }
+        do {
+            let (data, resp) = try await awaitWithHardTimeout(URLRequest(url: url))
+            guard let http = resp as? HTTPURLResponse, http.statusCode == 200 else { return [] }
+            let obj = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any]
+            return (obj?["data"] as? [[String: Any]])?.compactMap { $0["id"] as? String } ?? []
+        } catch {
+            return []
         }
     }
 

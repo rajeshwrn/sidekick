@@ -19,12 +19,62 @@ struct SettingsView: View {
     @State private var eveningText = ""
     @State private var timeError: String? = nil
     @State private var showTZSheet = false
+    @State private var editingModel = false
 
     var body: some View {
         Form {
             Section("Local model") {
                 TextField("Base URL", text: bindingFor(\.llmBaseURL))
-                TextField("Model", text: bindingFor(\.llmModel))
+                    .onSubmit { Task { await state.refreshModels() } }
+                HStack(spacing: 6) {
+                    Menu {
+                        ForEach(state.modelChoices, id: \.self) { model in
+                            Button {
+                                state.settings.llmModel = model
+                                state.persist()
+                            } label: {
+                                Label {
+                                    Text(model)
+                                } icon: {
+                                    if model == state.settings.llmModel {
+                                        Image(systemName: "checkmark")
+                                    }
+                                }
+                            }
+                        }
+                    } label: {
+                        HStack(spacing: 4) {
+                            Text(state.settings.llmModel)
+                                .lineLimit(1).truncationMode(.middle)
+                            Image(systemName: "chevron.down")
+                                .font(.caption2).foregroundStyle(.secondary)
+                        }
+                    }
+                    .menuStyle(.borderlessButton)
+                    .frame(maxWidth: 260, alignment: .leading)
+                    .help("Pick a model served by the server (/v1/models)")
+
+                    Button {
+                        editingModel.toggle()
+                    } label: {
+                        Image(systemName: editingModel ? "checkmark.circle.fill" : "pencil")
+                    }
+                    .buttonStyle(.borderless)
+                    .foregroundStyle(editingModel ? Color.green : Color.secondary)
+                    .help(editingModel ? "Done editing the model name" : "Type the model name manually")
+
+                    Button {
+                        Task { await state.refreshModels() }
+                    } label: {
+                        Image(systemName: "arrow.clockwise")
+                    }
+                    .buttonStyle(.borderless)
+                    .foregroundStyle(.secondary)
+                    .help("Reload the model list from the server")
+                }
+                if editingModel {
+                    TextField("Model id", text: bindingFor(\.llmModel))
+                }
                 HStack {
                     Button("Test connection") {
                         Task { await state.testLLM() }
@@ -165,6 +215,7 @@ struct SettingsView: View {
         .onAppear {
             morningText = state.settings.morningTime
             eveningText = state.settings.eveningTime
+            if state.llmModels.isEmpty { Task { await state.refreshModels() } }
         }
     }
 

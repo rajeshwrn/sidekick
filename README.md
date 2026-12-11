@@ -114,13 +114,17 @@ without one. Pick whichever engine you already run:
 
 Then in the app open **⋯ → Settings → Local model** and set:
 
-- **Base URL** — the address of your server (table above)
-- **Model** — the exact name your server reports (see `<base-url>/v1/models`)
+- **Base URL** — the address of your server (table above); editable any time,
+  and changing it refreshes the model list below.
+- **Model** — a dropdown of the models your server reports via
+  `<base-url>/v1/models` (⟳ reloads it). The pencil icon lets you type any
+  model id manually.
 - **Test connection** — green *Online* means Sidekick is ready; the popover
   footer dot mirrors this status.
 
 To switch models later (bigger context, faster quant, different engine), just
-edit the same two fields and re-test — no rebuild, no restart.
+pick from the dropdown (or edit the same two fields) and re-test — no rebuild,
+no restart.
 
 ## Privacy
 
