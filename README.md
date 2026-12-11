@@ -58,7 +58,7 @@
 on the Mac. Optional: a local OpenAI-compatible LLM (Splash, llama.cpp, MLX,
 LM Studio, …) on `http://127.0.0.1:8000`.
 
-**Easiest:** download `Sidekick-0.2.0.zip` from
+**Easiest:** download `Sidekick-0.2.0-alpha.zip` from
 [Releases](https://github.com/rajeshwrn/sidekick/releases), unzip, drag to
 Applications. The app is ad-hoc signed (not notarized), so on first launch
 right-click → **Open** (or `xattr -dr com.apple.quarantine /Applications/Sidekick.app`).
