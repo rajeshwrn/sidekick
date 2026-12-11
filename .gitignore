@@ -1,0 +1,14 @@
+# Build artifacts
+.build/
+build/
+
+# Redundant/large icon sources (AppIcon.icns is committed; regenerate from
+# AppIcon.iconset with tools/makeicon.swift only when the icon changes)
+AppIcon.png
+
+# macOS cruft
+.DS_Store
+*.swp
+
+# Local scratch
+*.log
