@@ -145,8 +145,11 @@ events never are.
 
 ## Development
 
-See [SKILL.md](SKILL.md) for the architecture map, build/test loop, known EventKit
-quirks, and the contribution workflow (issue → branch → PR → merge; `main` is protected).
+See [SKILL.md](SKILL.md) for the architecture map, build/test loop, and known
+EventKit quirks. Contributions follow the workflow in
+[CONTRIBUTING](.github/CONTRIBUTING.md) (issue → branch → PR → merge; `main` is
+protected), and everyone is expected to follow the
+[Code of Conduct](.github/CODE_OF_CONDUCT.md).
 
 <p align="center">
   <sub>Built with Swift &amp; EventKit · no cloud, no telemetry, no fuss.</sub>
