@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+         background: linear-gradient(135deg, #2e3d5c 0%, #6a4a72 100%);
+         padding: 28px 0; }
+  .win { width: 760px; margin: 0 auto; background: #ececf0; border-radius: 12px;
+         box-shadow: 0 16px 48px rgba(0,0,0,.4); overflow: hidden; color: #1d1d1f; }
+  .titlebar { background: #e4e4e9; padding: 8px 0 10px; text-align: center; position: relative; }
+  .titlebar .lights { position: absolute; left: 14px; top: 10px; display: flex; gap: 7px; }
+  .lights span { width: 11px; height: 11px; border-radius: 50%; }
+  .l-r { background: #ff5f57; } .l-y { background: #febc2e; } .l-g { background: #28c840; }
+  .titlebar .name { font-size: 13px; font-weight: 600; color: #555; }
+  .tabs { display: inline-flex; background: #d9d9de; border-radius: 8px; padding: 2px; margin-top: 6px; }
+  .tabs div { font-size: 12.5px; padding: 4px 14px; border-radius: 6px; color: #444; }
+  .tabs .on { background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.12); font-weight: 600; }
+  .content { padding: 18px 22px; }
+  h2 { font-size: 15px; font-weight: 700; margin: 4px 0 10px; }
+  .card { background: #e3e3e8; border-radius: 10px; padding: 4px 16px; margin-bottom: 18px; }
+  .line { display: flex; align-items: center; padding: 10px 0; border-bottom: 1px solid #d4d4da;
+          font-size: 13.5px; }
+  .line:last-child { border-bottom: none; }
+  .line .k { flex: 1; }
+  .line .v { color: #333; font-variant-numeric: tabular-nums; }
+  .btn { border: 1px solid #c8c8ce; background: #fff; border-radius: 8px; font-size: 12.5px;
+         padding: 5px 12px; }
+  .online { display: flex; align-items: center; gap: 6px; color: #248a3d; font-weight: 600;
+            font-size: 13px; margin-left: 12px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: #34c759; display: inline-block; }
+  .hint { font-size: 12px; color: #777; padding: 10px 0 12px; line-height: 1.45; }
+</style></head><body>
+<div class="win">
+  <div class="titlebar">
+    <div class="lights"><span class="l-r"></span><span class="l-y"></span><span class="l-g"></span></div>
+    <div class="name">Sidekick</div>
+    <div class="tabs"><div>Timeline</div><div>Sync</div><div>Notes</div><div class="on">Settings</div></div>
+  </div>
+  <div class="content">
+    <h2>Local model</h2>
+    <div class="card">
+      <div class="line"><span class="k">Base URL</span><span class="v">http://127.0.0.1:8000</span></div>
+      <div class="line"><span class="k">Model</span><span class="v">llama-3.1-8b-instruct</span></div>
+      <div class="line"><span class="k" style="display:flex;align-items:center;gap:10px;">
+        <span class="btn">Test connection</span>
+        <span class="online"><span class="dot"></span> Online</span></span></div>
+    </div>
+    <div class="hint">Point Sidekick at any OpenAI-compatible local server — llama-server, LM Studio,
+      Ollama, … — and type the exact model name your server reports. Everything stays on this Mac.</div>
+
+    <h2>Walkthrough schedule</h2>
+    <div class="card">
+      <div class="line"><span class="k">Morning briefing (today's meetings)</span><span class="v">10:00</span></div>
+      <div class="line"><span class="k">Evening briefing (tomorrow's meetings)</span><span class="v">18:00</span></div>
+    </div>
+  </div>
+</div>
+</body></html>

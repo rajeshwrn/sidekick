@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+         background: linear-gradient(135deg, #2e3d5c 0%, #6a4a72 100%);
+         padding: 28px 0; }
+  .panel { width: 380px; margin: 0 auto; background: #f4f4f6; border-radius: 14px;
+           box-shadow: 0 16px 48px rgba(0,0,0,.4); padding: 14px; color: #1d1d1f; }
+  .hdr { display: flex; align-items: center; margin-bottom: 10px; }
+  .hdr .title { font-size: 17px; font-weight: 700; flex: 1; }
+  .tz { color: #555; font-size: 13px; margin-right: 12px; }
+  .ok { color: #555; font-size: 12px; display: flex; align-items: center; gap: 5px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .green { background: #34c759; }
+  .seg { display: flex; background: #e2e2e7; border-radius: 9px; padding: 2px; margin-bottom: 12px; }
+  .seg div { flex: 1; text-align: center; font-size: 14px; padding: 5px 0; border-radius: 7px; color: #333; }
+  .seg .on { background: #b9b9c0; box-shadow: 0 1px 2px rgba(0,0,0,.15); font-weight: 600; color: #fff; }
+  .note { margin-bottom: 14px; }
+  .nmeta { display: flex; align-items: center; gap: 7px; font-size: 11.5px; color: #6e6e73; margin-bottom: 3px; }
+  .chip { background: #dfe6f3; color: #33507a; border-radius: 9px; padding: 1px 8px; font-weight: 700; font-size: 10.5px; }
+  .sum { font-size: 14px; font-weight: 500; line-height: 1.35; margin-bottom: 5px; }
+  .chk { display: flex; align-items: center; gap: 7px; font-size: 12.5px; color: #48484a; margin: 3px 0; }
+  .box { width: 13px; height: 13px; border: 1.5px solid #b0b0b5; border-radius: 3.5px; flex: none; }
+  .orig { font-size: 12px; color: #8e8e93; margin-top: 4px; }
+  .addbar { display: flex; gap: 7px; align-items: center; margin-top: 6px; }
+  .addbar .field { flex: 1; background: #e8e8ec; border-radius: 8px; padding: 7px 10px;
+                   font-size: 12.5px; color: #98989d; }
+  .addbar .up { width: 24px; height: 24px; border-radius: 50%; background: #c6c6cc; color: #fff;
+                display: flex; align-items: center; justify-content: center; font-size: 13px; }
+  .foot { display: flex; align-items: center; gap: 6px; border-top: 1px solid #e2e2e6;
+          margin-top: 12px; padding-top: 9px; font-size: 12px; color: #6e6e73; }
+  .foot .sp { flex: 1; }
+  .foot .q { color: #48484a; } .foot .v { color: #b0b0b5; }
+  .kebab { color: #8e8e93; font-size: 12px; letter-spacing: 1px; }
+</style></head><body>
+<div class="panel">
+  <div class="hdr">
+    <span class="title">Sidekick</span>
+    <span class="tz">🌐 IST ▾</span>
+    <span class="ok"><span class="dot green"></span> Calendars OK</span>
+  </div>
+  <div class="seg"><div>Plan</div><div class="on">Notes (3)</div></div>
+
+  <div class="note">
+    <div class="nmeta">10:42 AM <span class="chip">Teams</span> Platform &gt; API Review</div>
+    <div class="sum">Priya asks for the rate-limiter design doc before Friday's rollout.</div>
+    <div class="chk"><span class="box"></span> Share the rate-limiter design doc</div>
+    <div class="chk"><span class="box"></span> Reply to Priya with a time slot</div>
+    <div class="orig">Show original</div>
+  </div>
+
+  <div class="note">
+    <div class="nmeta">11:05 AM <span class="chip">Chat</span> Design channel</div>
+    <div class="sum">Sam posted the new onboarding mockups; feedback due Thursday.</div>
+    <div class="chk"><span class="box"></span> Review onboarding mockups</div>
+    <div class="orig">Show original</div>
+  </div>
+
+  <div class="note">
+    <div class="nmeta">1:20 PM <span class="chip">Teams</span> Weekly Standup</div>
+    <div class="sum">Lea: CI is flaky on the payments repo; rerun is pending.</div>
+    <div class="chk"><span class="box"></span> Rerun payments CI</div>
+    <div class="orig">Show original</div>
+  </div>
+
+  <div class="addbar"><div class="field">Add a note…</div><div class="up">↑</div></div>
+
+  <div class="foot"><span class="dot green"></span> Model online <span class="sp"></span>
+    <span class="kebab">••• ▾</span> <span class="q">Quit</span> <span class="v">v0.2.0</span></div>
+</div>
+</body></html>

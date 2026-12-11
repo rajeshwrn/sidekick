@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+         background: linear-gradient(135deg, #2e3d5c 0%, #6a4a72 100%);
+         padding: 28px 0; }
+  .panel { width: 380px; margin: 0 auto; background: #f4f4f6; border-radius: 14px;
+           box-shadow: 0 16px 48px rgba(0,0,0,.4); padding: 14px; color: #1d1d1f; }
+  .hdr { display: flex; align-items: center; margin-bottom: 10px; }
+  .hdr .title { font-size: 17px; font-weight: 700; flex: 1; }
+  .tz { color: #555; font-size: 13px; margin-right: 12px; }
+  .ok { color: #555; font-size: 12px; display: flex; align-items: center; gap: 5px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .green { background: #34c759; }
+  .seg { display: flex; background: #e2e2e7; border-radius: 9px; padding: 2px; margin-bottom: 10px; }
+  .seg div { flex: 1; text-align: center; font-size: 14px; padding: 5px 0; border-radius: 7px; color: #333; }
+  .seg .on { background: #b9b9c0; box-shadow: 0 1px 2px rgba(0,0,0,.15); font-weight: 600; color: #fff; }
+  .daynav { display: flex; align-items: center; margin-bottom: 6px; font-size: 14px; }
+  .daynav .nav { color: #666; font-weight: 600; margin: 0 8px; }
+  .daynav b { font-weight: 700; }
+  .daynav .count { margin-left: auto; color: #777; font-size: 12px; }
+  .row { display: flex; gap: 9px; padding: 8px 0; border-bottom: 1px solid #e2e2e6; }
+  .row:last-child { border-bottom: none; }
+  .bar { width: 3px; border-radius: 2px; flex: none; }
+  .g-green { background: #34c759; } .g-orange { background: #ff9500; }
+  .g-purple { background: #af52de; } .g-gray { background: #98989d; }
+  .body { flex: 1; }
+  .time { font-size: 12px; color: #6e6e73; font-variant-numeric: tabular-nums; }
+  .ttitle { font-size: 14px; font-weight: 600; margin: 1px 0; }
+  .meta { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: #6e6e73; }
+  .badge { border-radius: 9px; padding: 1px 7px; font-weight: 700; font-size: 10.5px; }
+  .bg { background: #d8e7ff; color: #0b62d4; } .bo { background: #e6def8; color: #5b3fa8; }
+  .acts { display: flex; align-items: flex-start; gap: 6px; }
+  .join { border: 1px solid #c8c8ce; background: #fff; border-radius: 7px; font-size: 12px;
+          padding: 3px 9px; color: #1d1d1f; }
+  .kebab { color: #8e8e93; font-size: 12px; letter-spacing: 1px; }
+  .foot { display: flex; align-items: center; gap: 6px; border-top: 1px solid #e2e2e6;
+          margin-top: 10px; padding-top: 9px; font-size: 12px; color: #6e6e73; }
+  .foot .sp { flex: 1; }
+  .foot .q { color: #48484a; } .foot .v { color: #b0b0b5; }
+  .st-acc { color: #248a3d; } .st-tent { color: #c93400; } .st-no { color: #6e6e73; }
+</style></head><body>
+<div class="panel">
+  <div class="hdr">
+    <span class="title">Sidekick</span>
+    <span class="tz">🌐 IST ▾</span>
+    <span class="ok"><span class="dot green"></span> Calendars OK</span>
+  </div>
+  <div class="seg"><div class="on">Plan</div><div>Notes (3)</div></div>
+  <div class="daynav"><span class="nav">‹</span><b>Today</b><span class="nav">›</span>
+    <span class="count">6 meetings</span></div>
+
+  <div class="row"><div class="bar g-gray"></div><div class="body">
+    <div class="time">All-day</div><div class="ttitle">Team Offsite — Day 1</div>
+    <div class="meta">🕐 No response <span class="badge bo">O</span></div>
+  </div><div class="acts"><span class="kebab">••• ▾</span></div></div>
+
+  <div class="row"><div class="bar g-green"></div><div class="body">
+    <div class="time">9:30 – 10:00 AM</div><div class="ttitle">Morning Sync</div>
+    <div class="meta"><span class="st-acc">✔ Accepted</span> <span class="badge bg">G</span></div>
+  </div><div class="acts"><span class="join">🎥 Join</span><span class="kebab">••• </span></div></div>
+
+  <div class="row"><div class="bar g-green"></div><div class="body">
+    <div class="time">10:15 – 11:00 AM</div><div class="ttitle">API Design Review</div>
+    <div class="meta"><span class="st-acc">✔ Accepted</span> <span class="badge bo">O</span></div>
+  </div><div class="acts"><span class="join">🎥 Join</span><span class="kebab">••• </span></div></div>
+
+  <div class="row"><div class="bar g-orange"></div><div class="body">
+    <div class="time">11:30 – 12:00 PM</div><div class="ttitle">1:1 with Alex</div>
+    <div class="meta"><span class="st-tent">? Tentative</span> <span class="badge bg">G</span></div>
+  </div><div class="acts"><span class="kebab">••• ▾</span></div></div>
+
+  <div class="row"><div class="bar g-gray"></div><div class="body">
+    <div class="time">2:00 – 3:00 PM</div><div class="ttitle">Sprint Demo</div>
+    <div class="meta">🕐 No response <span class="badge bo">O</span></div>
+  </div><div class="acts"><span class="join">🎥 Join</span><span class="kebab">••• </span></div></div>
+
+  <div class="row"><div class="bar g-purple"></div><div class="body">
+    <div class="time">4:30 – 5:00 PM</div><div class="ttitle">Team Retro</div>
+    <div class="meta"><span class="st-acc">✔ Accepted</span> <span class="badge bg">G</span></div>
+  </div><div class="acts"><span class="kebab">••• </span></div></div>
+
+  <div class="foot"><span class="dot green"></span> Model online <span class="sp"></span>
+    <span class="kebab">••• ▾</span> <span class="q">Quit</span> <span class="v">v0.2.0</span></div>
+</div>
+</body></html>
