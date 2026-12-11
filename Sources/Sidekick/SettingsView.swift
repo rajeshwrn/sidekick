@@ -15,9 +15,6 @@ private extension AppSettings {
 
 struct SettingsView: View {
     @EnvironmentObject var state: AppState
-    @State private var morningText = ""
-    @State private var eveningText = ""
-    @State private var timeError: String? = nil
     @State private var showTZSheet = false
     @State private var editingModel = false
 
@@ -80,21 +77,20 @@ struct SettingsView: View {
                 HStack {
                     Text("Morning briefing (today's meetings)")
                     Spacer()
-                    TextField("10:00", text: $morningText)
-                        .frame(width: 70)
-                        .multilineTextAlignment(.trailing)
-                        .onSubmit { commitTimes() }
+                    DatePicker("", selection: timeBinding(\.morningTime),
+                               displayedComponents: .hourAndMinute)
+                        .labelsHidden()
+                        .datePickerStyle(.field)
+                        .frame(width: 120)
                 }
                 HStack {
                     Text("Evening briefing (tomorrow's meetings)")
                     Spacer()
-                    TextField("18:00", text: $eveningText)
-                        .frame(width: 70)
-                        .multilineTextAlignment(.trailing)
-                        .onSubmit { commitTimes() }
-                }
-                if let timeError {
-                    Text(timeError).font(.caption).foregroundStyle(.red)
+                    DatePicker("", selection: timeBinding(\.eveningTime),
+                               displayedComponents: .hourAndMinute)
+                        .labelsHidden()
+                        .datePickerStyle(.field)
+                        .frame(width: 120)
                 }
                 Text("All meetings are listed regardless of whether you accepted them.")
                     .font(.caption).foregroundStyle(.secondary)
@@ -226,8 +222,6 @@ struct SettingsView: View {
         }
         .formStyle(.grouped)
         .onAppear {
-            morningText = state.settings.morningTime
-            eveningText = state.settings.eveningTime
             if state.llmModels.isEmpty { Task { await state.refreshModels() } }
         }
     }
@@ -238,6 +232,24 @@ struct SettingsView: View {
         Binding(
             get: { state.settings[keyPath: keyPath] },
             set: { state.settings[keyPath: keyPath] = $0; state.persist() }
+        )
+    }
+
+    /// Bridges a stored "HH:mm" string to a Date for the time pickers; every
+    /// change is written straight back to settings (edit = save).
+    private func timeBinding(_ keyPath: WritableKeyPath<AppSettings, String>) -> Binding<Date> {
+        Binding(
+            get: {
+                guard let t = TimeSlot.parse(state.settings[keyPath: keyPath]) else { return Date() }
+                return Calendar.current.date(bySettingHour: t.hour, minute: t.minute,
+                                             second: 0, of: Date()) ?? Date()
+            },
+            set: { newValue in
+                let c = Calendar.current.dateComponents([.hour, .minute], from: newValue)
+                state.settings[keyPath: keyPath] =
+                    String(format: "%02d:%02d", c.hour ?? 0, c.minute ?? 0)
+                state.persist()
+            }
         )
     }
 
@@ -285,18 +297,5 @@ struct SettingsView: View {
             .padding(16)
             .frame(width: 420, height: 480)
         }
-    }
-
-    private func commitTimes() {
-        guard let m = TimeSlot.parse(morningText), let e = TimeSlot.parse(eveningText) else {
-            timeError = "Use HH:mm (24-hour), e.g. 10:00 or 18:30"
-            return
-        }
-        timeError = nil
-        state.settings.morningTime = String(format: "%02d:%02d", m.hour, m.minute)
-        state.settings.eveningTime = String(format: "%02d:%02d", e.hour, e.minute)
-        morningText = state.settings.morningTime
-        eveningText = state.settings.eveningTime
-        state.persist()
     }
 }
