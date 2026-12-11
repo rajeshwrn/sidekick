@@ -514,6 +514,17 @@ final class AppState: ObservableObject {
                          appFilter: noteAppFilter == "all" ? nil : noteAppFilter)
     }
 
+    // MARK: - Completed notes
+
+    /// A note counts as completed once it has a checklist and every item
+    /// is ticked off. Notes without checklists are never "completed".
+    func isCompleted(_ note: SidekickDB.NoteRow) -> Bool {
+        !note.checklist.isEmpty && note.checklist.allSatisfy { $0.done }
+    }
+
+    var completedNotes: [SidekickDB.NoteRow] { notes.filter { isCompleted($0) } }
+    var activeNotes: [SidekickDB.NoteRow] { notes.filter { !isCompleted($0) } }
+
     func addManualNote(_ text: String) async {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return }

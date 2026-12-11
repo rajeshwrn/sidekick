@@ -10,6 +10,13 @@ struct MenuView: View {
     @EnvironmentObject var state: AppState
     @Environment(\.openWindow) private var openWindow
     @State private var newNoteText = ""
+    @State private var showCompletedNotes = false
+
+    /// Notes shown in the popover: completed ones (all checklist items
+    /// done) are hidden until revealed.
+    private var visibleNotes: [SidekickDB.NoteRow] {
+        showCompletedNotes ? state.notes : state.activeNotes
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -29,7 +36,7 @@ struct MenuView: View {
 
             Picker("", selection: $state.menuTab) {
                 Text("Plan").tag(0)
-                Text(state.notes.isEmpty ? "Notes" : "Notes (\(state.notes.count))").tag(1)
+                Text(visibleNotes.isEmpty ? "Notes" : "Notes (\(visibleNotes.count))").tag(1)
             }
             .pickerStyle(.segmented)
             .labelsHidden()
@@ -206,10 +213,12 @@ struct MenuView: View {
                 }
             }
 
-            if state.notes.isEmpty {
+            if visibleNotes.isEmpty {
                 VStack(spacing: 6) {
                     Image(systemName: "note.text").font(.title2).foregroundStyle(.secondary)
-                    Text("No notes yet — captured Teams/chat messages appear here.")
+                    Text(state.notes.isEmpty
+                         ? "No notes yet — captured Teams/chat messages appear here."
+                         : "All notes are completed — nice work!")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
@@ -219,7 +228,7 @@ struct MenuView: View {
             } else {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 10) {
-                        ForEach(state.notes) { note in
+                        ForEach(visibleNotes) { note in
                             NoteCard(note: note)
                                 .contextMenu {
                                     Button("Delete", role: .destructive) {
@@ -230,6 +239,19 @@ struct MenuView: View {
                     }
                 }
                 .frame(maxHeight: .infinity)
+            }
+
+            if !state.completedNotes.isEmpty {
+                Button {
+                    withAnimation(.snappy) { showCompletedNotes.toggle() }
+                } label: {
+                    Text(showCompletedNotes
+                         ? "Hide \(state.completedNotes.count) completed"
+                         : "Show \(state.completedNotes.count) completed")
+                        .font(.caption2)
+                }
+                .buttonStyle(.borderless)
+                .foregroundStyle(.secondary)
             }
 
             HStack(spacing: 6) {
