@@ -15,7 +15,7 @@ struct SidekickApp: App {
             MenuView()
                 .environmentObject(state)
         } label: {
-            MenuBarLabel(state: state)
+            MenuBarLabel()
         }
         .menuBarExtraStyle(.window)
 
@@ -27,23 +27,17 @@ struct SidekickApp: App {
     }
 }
 
-/// The persistent menu-bar icon. Also listens for "open main window" requests
-/// (e.g. when the user taps a walkthrough notification).
+/// The persistent menu-bar icon: the sidekick pair, matching the app icon.
+/// Also listens for "open main window" requests (e.g. when the user taps a
+/// walkthrough notification).
 struct MenuBarLabel: View {
-    @ObservedObject var state: AppState
     @Environment(\.openWindow) private var openWindow
 
     var body: some View {
-        Image(systemName: iconName)
+        Image(nsImage: MenuBarIcon.image)
             .onReceive(NotificationCenter.default.publisher(for: .sidekickOpenMain)) { _ in
                 openWindow(id: "main")
             }
-    }
-
-    private var iconName: String {
-        if !state.calendarGranted { return "calendar.badge.exclamationmark" }
-        if state.llmOK == false { return "calendar.badge.clock" }
-        return "calendar.badge.checkmark"
     }
 }
 
