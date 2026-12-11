@@ -28,6 +28,20 @@
             font-size: 13px; margin-left: 12px; }
   .dot { width: 9px; height: 9px; border-radius: 50%; background: #34c759; display: inline-block; }
   .hint { font-size: 12px; color: #777; padding: 10px 0 12px; line-height: 1.45; }
+  .field { flex: 1.6; background: #fff; border: 1px solid #c8c8ce; border-radius: 7px;
+           padding: 5px 10px; font-size: 13px; color: #1d1d1f; }
+  .field.focus { border-color: #0a6cd6; box-shadow: 0 0 0 3px rgba(10,108,214,.25); }
+  .iconbtn { border: 1px solid #c8c8ce; background: #fff; border-radius: 7px; font-size: 12px;
+             padding: 4px 9px; color: #555; }
+  .dropdown { flex: 1.6; background: #fff; border: 1px solid #c8c8ce; border-radius: 7px;
+              padding: 5px 10px; font-size: 13px; display: flex; justify-content: space-between; }
+  .dropdown .caret { color: #98989d; }
+  .switch { width: 38px; height: 22px; border-radius: 11px; background: #34c759; position: relative; }
+  .switch::after { content: ""; position: absolute; right: 2px; top: 2px; width: 18px; height: 18px;
+                   border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.25); }
+  .chip { background: #e8e8ec; border: 1px solid #c8c8ce; border-radius: 14px; font-size: 12.5px;
+          padding: 3px 12px; }
+  .tzrow { display: flex; align-items: center; gap: 8px; }
 </style></head><body>
 <div class="win">
   <div class="titlebar">
@@ -38,19 +52,33 @@
   <div class="content">
     <h2>Local model</h2>
     <div class="card">
-      <div class="line"><span class="k">Base URL</span><span class="v">http://127.0.0.1:8000</span></div>
-      <div class="line"><span class="k">Model</span><span class="v">llama-3.1-8b-instruct</span></div>
-      <div class="line"><span class="k" style="display:flex;align-items:center;gap:10px;">
-        <span class="btn">Test connection</span>
-        <span class="online"><span class="dot"></span> Online</span></span></div>
+      <div class="line"><span class="k">Base URL</span><span class="field">http://127.0.0.1:8000</span>
+        <span class="iconbtn">✎</span><span class="iconbtn">⟳</span></div>
+      <div class="line"><span class="k">Model</span>
+        <span class="dropdown"><span>qwen2.5:7b-instruct</span><span class="caret">▾</span></span>
+        <span class="btn" style="margin-left:8px;">Test connection</span>
+        <span class="online"><span class="dot"></span> Online</span></div>
     </div>
     <div class="hint">Point Sidekick at any OpenAI-compatible local server — llama-server, LM Studio,
-      Ollama, … — and type the exact model name your server reports. Everything stays on this Mac.</div>
+      Ollama, … — pick a model from the list or type one manually with ✎. Everything stays on this Mac.</div>
+
+    <h2>Display timezones</h2>
+    <div class="card">
+      <div class="line tzrow"><span class="k">Timezone chips in the header</span>
+        <span class="chip">System</span><span class="iconbtn">−</span><span class="iconbtn">+</span></div>
+    </div>
 
     <h2>Walkthrough schedule</h2>
     <div class="card">
       <div class="line"><span class="k">Morning briefing (today's meetings)</span><span class="v">10:00</span></div>
       <div class="line"><span class="k">Evening briefing (tomorrow's meetings)</span><span class="v">18:00</span></div>
+    </div>
+
+    <h2>Local data</h2>
+    <div class="card">
+      <div class="line"><span class="k">Auto-clean old notifications, notes &amp; logs</span><span class="switch"></span></div>
+      <div class="line"><span class="k">Keep for</span>
+        <span class="dropdown" style="flex:none;"><span>30 days</span><span class="caret">▾</span></span></div>
     </div>
   </div>
 </div>

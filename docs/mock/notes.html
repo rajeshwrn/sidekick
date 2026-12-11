@@ -22,6 +22,10 @@
   .chk { display: flex; align-items: center; gap: 7px; font-size: 12.5px; color: #48484a; margin: 3px 0; }
   .box { width: 13px; height: 13px; border: 1.5px solid #b0b0b5; border-radius: 3.5px; flex: none; }
   .orig { font-size: 12px; color: #8e8e93; margin-top: 4px; }
+  .nrow { display: flex; align-items: flex-start; gap: 6px; }
+  .nrow .body { flex: 1; }
+  .trash { color: #b0b0b5; font-size: 12px; padding: 1px 3px; flex: none; }
+  .toggle { font-size: 12.5px; color: #0a6cd6; margin: 2px 0 6px; }
   .addbar { display: flex; gap: 7px; align-items: center; margin-top: 6px; }
   .addbar .field { flex: 1; background: #e8e8ec; border-radius: 8px; padding: 7px 10px;
                    font-size: 12.5px; color: #98989d; }
@@ -42,27 +46,35 @@
   <div class="seg"><div>Plan</div><div class="on">Notes (3)</div></div>
 
   <div class="note">
-    <div class="nmeta">10:42 AM <span class="chip">Teams</span> Platform &gt; API Review</div>
-    <div class="sum">Priya asks for the rate-limiter design doc before Friday's rollout.</div>
-    <div class="chk"><span class="box"></span> Share the rate-limiter design doc</div>
-    <div class="chk"><span class="box"></span> Reply to Priya with a time slot</div>
-    <div class="orig">Show original</div>
+    <div class="nrow"><div class="body">
+      <div class="nmeta">10:42 AM <span class="chip">Teams</span> Platform &gt; API Review</div>
+      <div class="sum">Priya asks for the rate-limiter design doc before Friday's rollout.</div>
+      <div class="chk"><span class="box"></span> Share the rate-limiter design doc</div>
+      <div class="chk"><span class="box"></span> Reply to Priya with a time slot</div>
+      <div class="chk"><span class="box" style="background:#e4e4e9"></span> <span style="color:#a0a0a5"><s>Ask Lea for review</s></span></div>
+      <div class="orig">Show original</div>
+    </div><span class="trash">🗑</span></div>
   </div>
 
   <div class="note">
-    <div class="nmeta">11:05 AM <span class="chip">Chat</span> Design channel</div>
-    <div class="sum">Sam posted the new onboarding mockups; feedback due Thursday.</div>
-    <div class="chk"><span class="box"></span> Review onboarding mockups</div>
-    <div class="orig">Show original</div>
+    <div class="nrow"><div class="body">
+      <div class="nmeta">11:05 AM <span class="chip">Chat</span> Design channel</div>
+      <div class="sum">Sam posted the new onboarding mockups; feedback due Thursday.</div>
+      <div class="chk"><span class="box"></span> Review onboarding mockups</div>
+      <div class="orig">Show original</div>
+    </div><span class="trash">🗑</span></div>
   </div>
 
   <div class="note">
-    <div class="nmeta">1:20 PM <span class="chip">Teams</span> Weekly Standup</div>
-    <div class="sum">Lea: CI is flaky on the payments repo; rerun is pending.</div>
-    <div class="chk"><span class="box"></span> Rerun payments CI</div>
-    <div class="orig">Show original</div>
+    <div class="nrow"><div class="body">
+      <div class="nmeta">1:20 PM <span class="chip">Teams</span> Weekly Standup</div>
+      <div class="sum">Lea: CI is flaky on the payments repo; rerun is pending.</div>
+      <div class="chk"><span class="box"></span> Rerun payments CI</div>
+      <div class="orig">Show original</div>
+    </div><span class="trash">🗑</span></div>
   </div>
 
+  <div class="toggle">▸ Show 1 done</div>
   <div class="addbar"><div class="field">Add a note…</div><div class="up">↑</div></div>
 
   <div class="foot"><span class="dot green"></span> Model online <span class="sp"></span>
