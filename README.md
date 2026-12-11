@@ -100,6 +100,8 @@ chat capture.
   time only by default).
 - **Main window** — full timeline, sync status & log, notes manager, settings.
 - **Footer ⋯ menu** — sync now, run morning/evening briefings, open the main window.
+- **Settings** — model dropdown + editable base URL, walkthrough schedule,
+  timezone list, local-data cleanup (default retention: 30 days), launch at login.
 
 ## Changing the local model
 
@@ -132,7 +134,10 @@ no restart.
 
 Calendars via EventKit · notes in `~/Library/Application Support/Sidekick/sidekick.db` ·
 logs in `~/Library/Logs/Sidekick/sidekick.log` · optional local LLM. That's it — nothing
-leaves your machine.
+leaves your machine. The local database stays bounded with optional auto-cleanup
+(**Settings → Local data cleanup**): default 30-day retention, or 7 / 90 / 365 days —
+old captured notifications, notes, checklists and sync logs are deleted; calendar
+events never are.
 
 ## Development
 

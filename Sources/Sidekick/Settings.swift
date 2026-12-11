@@ -36,6 +36,12 @@ struct AppSettings: Codable {
     ]
 
     var launchAtLogin: Bool = false
+
+    // Local-data auto-cleanup: keep the on-disk DB bounded. Default retention:
+    // 30 days; captured notifications, notes, checklists and sync logs older
+    // than that are deleted when enabled. Calendar events are never deleted.
+    var autoClean: Bool = true
+    var retentionDays: Int = 30
 }
 
 struct SettingsStore {
@@ -60,6 +66,7 @@ struct SettingsStore {
         if s.llmModel.isEmpty { s.llmModel = defaults.llmModel }
         if s.syncIntervalSec < 30 { s.syncIntervalSec = defaults.syncIntervalSec }
         if s.notifyPollSec < 10 { s.notifyPollSec = defaults.notifyPollSec }
+        if ![7, 30, 90, 365].contains(s.retentionDays) { s.retentionDays = defaults.retentionDays }
         if s.blockerTemplate.isEmpty { s.blockerTemplate = defaults.blockerTemplate }
         // Timezone migration: seed the option list; keep a previously selected
         // zone visible so an upgrade never hides the user's choice.
