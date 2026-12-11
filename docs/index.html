@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Sidekick — your calendars, perfectly in sync</title>
+<meta name="description" content="Native macOS menu-bar assistant — mirrors Google ↔ Outlook calendars, runs local-LLM meeting walkthroughs, captures chat pings into notes. 100% on-device."/>
+<meta property="og:title" content="Sidekick"/>
+<meta property="og:description" content="Your calendars, perfectly in sync — entirely on your Mac."/>
+<meta property="og:image" content="screenshots/plan.png"/>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+         background: linear-gradient(160deg, #2e3d5c 0%, #4a3f63 55%, #6a4a72 100%);
+         color: #f4f4f6; min-height: 100vh; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 64px 24px 40px; }
+  .hero { text-align: center; }
+  .hero img.logo { width: 96px; height: 96px; border-radius: 22px;
+                   box-shadow: 0 12px 40px rgba(0,0,0,.45); }
+  h1 { font-size: 44px; letter-spacing: -.5px; margin: 18px 0 8px; }
+  .tag { font-size: 19px; color: #d6d6e0; max-width: 640px; margin: 0 auto 6px; line-height: 1.45; }
+  .sub { font-size: 14px; color: #a9a9bd; margin-bottom: 26px; }
+  .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn { text-decoration: none; font-weight: 600; font-size: 15px; border-radius: 10px;
+         padding: 11px 22px; }
+  .btn.primary { background: #f4f4f6; color: #23233a; }
+  .btn.ghost { border: 1px solid rgba(255,255,255,.35); color: #f4f4f6; }
+  .note { font-size: 12.5px; color: #9a9ab0; margin-top: 12px; }
+  h2 { font-size: 15px; text-transform: uppercase; letter-spacing: 1.4px;
+       color: #b9b9cf; margin: 56px 0 16px; text-align: center; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; }
+  .card { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12);
+          border-radius: 14px; padding: 18px; backdrop-filter: blur(6px); }
+  .card h3 { font-size: 15.5px; margin-bottom: 6px; }
+  .card p { font-size: 13.5px; color: #c9c9d8; line-height: 1.5; }
+  .shots { display: flex; gap: 18px; justify-content: center; align-items: flex-start; flex-wrap: wrap; }
+  .shots figure { text-align: center; }
+  .shots img { border-radius: 14px; box-shadow: 0 14px 44px rgba(0,0,0,.45); }
+  .shots .pop { width: 260px; }
+  .shots .win { width: 380px; }
+  .shots figcaption { font-size: 12.5px; color: #b9b9cf; margin-top: 10px; }
+  .mocknote { text-align: center; font-size: 12px; color: #9a9ab0; margin-top: 14px; }
+  .install { background: rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.12);
+             border-radius: 14px; padding: 18px 22px; font-size: 14px; line-height: 1.6; }
+  .install code { background: rgba(255,255,255,.12); border-radius: 6px; padding: 2px 7px;
+                  font-size: 13px; }
+  footer { text-align: center; color: #9a9ab0; font-size: 12.5px; padding: 40px 0 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <img class="logo" src="logo.png" alt="Sidekick logo"/>
+    <h1>Sidekick</h1>
+    <p class="tag">Your calendars, perfectly in sync — entirely on your Mac.</p>
+    <p class="sub">A lightweight native menu-bar assistant that mirrors Google &amp; Outlook availability,
+       runs local-LLM meeting walkthroughs, and turns chat pings into notes &amp; checklists.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/rajeshwrn/sidekick/releases">Download for macOS</a>
+      <a class="btn ghost" href="https://github.com/rajeshwrn/sidekick">View on GitHub</a>
+    </div>
+    <p class="note">macOS 26+ · ad-hoc signed (right-click → Open on first launch) · no cloud, no telemetry</p>
+  </div>
+
+  <h2>What it does</h2>
+  <div class="grid">
+    <div class="card"><h3>🔄 Two-way mirror</h3>
+      <p>Accept on Google → a <code>[sidekick-sync]</code> busy-block appears on Outlook, and back.
+         Declines &amp; cancellations are detected; stale blockers clean themselves up.</p></div>
+    <div class="card"><h3>🗓️ Day plan popover</h3>
+      <p>One click on the menu-bar icon: today's remaining meetings with Join buttons, response
+         status and source badges — plus day navigation and a timezone switcher.</p></div>
+    <div class="card"><h3>📝 Notes from chat</h3>
+      <p>Teams &amp; browser-chat notifications become short notes with follow-up checklists,
+         classified by a local LLM and stored in SQLite on your Mac.</p></div>
+    <div class="card"><h3>☕ Walkthroughs</h3>
+      <p>A 10:00 briefing summarises today, 18:00 previews tomorrow — written by your local
+         model, strictly in chronological order.</p></div>
+    <div class="card"><h3>🔒 Private by design</h3>
+      <p>No analytics, no accounts, no network calls except to your own LLM server.
+         Calendars, notes and logs all stay on this Mac.</p></div>
+    <div class="card"><h3>🧠 Any local model</h3>
+      <p>Splash, llama.cpp, MLX, LM Studio or Ollama — any OpenAI-compatible server works.
+         Change it in Settings, no rebuild needed.</p></div>
+  </div>
+
+  <h2>Looks like this</h2>
+  <div class="shots">
+    <figure><img class="pop" src="screenshots/plan.png" alt="Plan tab"/>
+      <figcaption>Plan — today at a glance</figcaption></figure>
+    <figure><img class="pop" src="screenshots/notes.png" alt="Notes tab"/>
+      <figcaption>Notes — captured with checklists</figcaption></figure>
+    <figure><img class="win" src="screenshots/settings.png" alt="Settings window"/>
+      <figcaption>Settings — local model &amp; schedule</figcaption></figure>
+  </div>
+  <p class="mocknote">Mock UI with invented sample data — no real calendars, chats or notes.</p>
+
+  <h2>Install</h2>
+  <div class="install">
+    Grab <code>Sidekick-0.2.0.zip</code> from
+    <a href="https://github.com/rajeshwrn/sidekick/releases" style="color:#fff">Releases</a>,
+    unzip, drag to <b>Applications</b>. First launch: allow Calendar access and, if you want chat
+    capture, grant <b>Full Disk Access</b>. Prefer building it yourself?
+    <code>git clone &amp;&amp; ./build.sh</code> — see the
+    <a href="https://github.com/rajeshwrn/sidekick#readme" style="color:#fff">README</a> for details.
+  </div>
+
+  <footer>Built with Swift &amp; EventKit · no cloud, no telemetry, no fuss.</footer>
+</div>
+</body>
+</html>
