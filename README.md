@@ -120,7 +120,7 @@ leaves your machine.
 ## Development
 
 See [SKILL.md](SKILL.md) for the architecture map, build/test loop, known EventKit
-quirks, and the contribution workflow (issue → change → build → test → commit → push).
+quirks, and the contribution workflow (issue → branch → PR → merge; `main` is protected).
 
 <p align="center">
   <sub>Built with Swift &amp; EventKit · no cloud, no telemetry, no fuss.</sub>

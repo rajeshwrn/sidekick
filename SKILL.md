@@ -21,9 +21,11 @@ Every change follows this loop — no direct edits without an issue:
      `Bootstrap complete`) and `~/Library/Application Support/Sidekick/sidekick.db`
      (`sync_log` table for sync evidence).
    - UI changes: ask the user to open the menu-bar popover / main window and confirm.
-5. **Commit** with a message referencing the issue, e.g.
-   `Fix month grid alignment (#12)`.
-6. **Push to `main`.**
+5. **Branch + PR.** `main` is protected by a ruleset (PR required, no force-push,
+   no branch deletion — even for the owner). Create a topic branch
+   (`feature/…`, `fix/…`, `docs/…`), commit with a message referencing the issue,
+   e.g. `Fix month grid alignment (#12)`, push the branch and open a PR to `main`.
+6. **Merge** the PR once steps 3–4 pass. Head branches are deleted on merge.
 
 ## Build & run
 
