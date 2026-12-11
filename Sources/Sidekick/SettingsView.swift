@@ -24,34 +24,27 @@ struct SettingsView: View {
     var body: some View {
         Form {
             Section("Local model") {
-                TextField("Base URL", text: bindingFor(\.llmBaseURL))
-                    .onSubmit { Task { await state.refreshModels() } }
                 HStack(spacing: 6) {
-                    Menu {
-                        ForEach(state.modelChoices, id: \.self) { model in
-                            Button {
-                                state.settings.llmModel = model
-                                state.persist()
-                            } label: {
-                                Label {
-                                    Text(model)
-                                } icon: {
-                                    if model == state.settings.llmModel {
-                                        Image(systemName: "checkmark")
-                                    }
-                                }
-                            }
-                        }
+                    TextField("Base URL", text: bindingFor(\.llmBaseURL))
+                        .textFieldStyle(.roundedBorder)
+                        .onSubmit { Task { await state.refreshModels() } }
+                    Button {
+                        Task { await state.refreshModels() }
                     } label: {
-                        HStack(spacing: 4) {
-                            Text(state.settings.llmModel)
-                                .lineLimit(1).truncationMode(.middle)
-                            Image(systemName: "chevron.down")
-                                .font(.caption2).foregroundStyle(.secondary)
+                        Image(systemName: "arrow.clockwise")
+                    }
+                    .buttonStyle(.borderless)
+                    .foregroundStyle(.secondary)
+                    .help("Reload the model list from the server")
+                }
+                HStack(spacing: 8) {
+                    Picker("Model", selection: bindingFor(\.llmModel)) {
+                        ForEach(state.modelChoices, id: \.self) { model in
+                            Text(model).tag(model)
                         }
                     }
-                    .menuStyle(.borderlessButton)
-                    .frame(maxWidth: 260, alignment: .leading)
+                    .labelsHidden()
+                    .frame(maxWidth: 280)
                     .help("Pick a model served by the server (/v1/models)")
 
                     Button {
@@ -63,19 +56,6 @@ struct SettingsView: View {
                     .foregroundStyle(editingModel ? Color.green : Color.secondary)
                     .help(editingModel ? "Done editing the model name" : "Type the model name manually")
 
-                    Button {
-                        Task { await state.refreshModels() }
-                    } label: {
-                        Image(systemName: "arrow.clockwise")
-                    }
-                    .buttonStyle(.borderless)
-                    .foregroundStyle(.secondary)
-                    .help("Reload the model list from the server")
-                }
-                if editingModel {
-                    TextField("Model id", text: bindingFor(\.llmModel))
-                }
-                HStack {
                     Button("Test connection") {
                         Task { await state.testLLM() }
                     }
@@ -85,10 +65,14 @@ struct SettingsView: View {
                             .font(.callout)
                     }
                 }
+                if editingModel {
+                    TextField("Model id", text: bindingFor(\.llmModel))
+                        .textFieldStyle(.roundedBorder)
+                }
                 if !state.llmDetail.isEmpty {
                     Text(state.llmDetail).font(.caption).foregroundStyle(.secondary).lineLimit(3)
                 }
-                Text("An OpenAI-compatible local server (e.g. llama-server, LM Studio) at 127.0.0.1:8000. Everything stays on this Mac.")
+                Text("An OpenAI-compatible local server (e.g. llama-server, LM Studio) at 127.0.0.1:8000. Pick a model from the list or type one with ✎. Everything stays on this Mac.")
                     .font(.caption).foregroundStyle(.secondary)
             }
 
@@ -117,29 +101,39 @@ struct SettingsView: View {
             }
 
             Section("Display timezones") {
-                ForEach(state.settings.tzOptions, id: \.self) { id in
-                    HStack {
-                        Image(systemName: id.isEmpty ? "desktopcomputer" : "globe")
-                            .foregroundStyle(.secondary)
-                        Text(TZOption.label(for: id))
-                        Spacer()
-                        Text(TZOption(id: id).abbrev)
-                            .font(.caption).foregroundStyle(.secondary)
-                        Button {
-                            state.removeTZOption(id)
-                        } label: {
-                            Image(systemName: "minus.circle.fill")
+                HStack(spacing: 8) {
+                    Text("Timezone chips in the popover header")
+                    Spacer()
+                    ForEach(state.settings.tzOptions, id: \.self) { id in
+                        HStack(spacing: 4) {
+                            Image(systemName: id.isEmpty ? "desktopcomputer" : "globe")
+                                .font(.caption2)
+                                .foregroundStyle(.secondary)
+                            Text(id.isEmpty ? "System" : TZOption(id: id).abbrev)
+                                .font(.callout)
+                            if state.settings.tzOptions.count > 1 {
+                                Button {
+                                    state.removeTZOption(id)
+                                } label: {
+                                    Image(systemName: "minus.circle.fill")
+                                        .font(.caption2)
+                                }
+                                .buttonStyle(.borderless)
+                                .foregroundStyle(.secondary)
+                                .help("Remove \(TZOption.label(for: id)) from the popover switcher")
+                            }
                         }
-                        .buttonStyle(.borderless)
-                        .foregroundStyle(.red.opacity(0.8))
-                        .disabled(state.settings.tzOptions.count <= 1)
-                        .help("Remove from the popover switcher")
+                        .padding(.horizontal, 9).padding(.vertical, 4)
+                        .background(Color(nsColor: .controlBackgroundColor), in: Capsule())
+                        .help(TZOption.label(for: id))
                     }
-                }
-                Button {
-                    showTZSheet = true
-                } label: {
-                    Label("Add timezone…", systemImage: "plus.circle")
+                    Button {
+                        showTZSheet = true
+                    } label: {
+                        Image(systemName: "plus.circle")
+                    }
+                    .buttonStyle(.borderless)
+                    .help("Add a timezone to the popover switcher")
                 }
                 Text("Zones offered by the globe button in the menu popover. Default: system time only.")
                     .font(.caption).foregroundStyle(.secondary)
