@@ -45,6 +45,7 @@ final class AppState: ObservableObject {
 
     @Published var llmOK: Bool? = nil
     @Published var llmDetail = ""
+    @Published var llmModels: [String] = []
     @Published var notifDBOK: Bool? = nil
 
     @Published var setupSheetPresented = false
@@ -157,7 +158,20 @@ final class AppState: ObservableObject {
         let health = await llm.health()
         llmOK = health.ok
         llmDetail = health.detail
+        if health.ok { llmModels = health.models }
         if !quiet { Log.info("LLM health: \(health.detail)") }
+    }
+
+    /// Re-fetch the model list from the OpenAI-compatible server.
+    func refreshModels() async {
+        llmModels = await llm.models()
+    }
+
+    /// Dropdown choices: server models first, current selection always present.
+    var modelChoices: [String] {
+        var list = llmModels
+        if !list.contains(settings.llmModel) { list.insert(settings.llmModel, at: 0) }
+        return list
     }
 
     // MARK: - Settings persistence
