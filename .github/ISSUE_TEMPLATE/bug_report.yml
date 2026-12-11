@@ -1,0 +1,65 @@
+name: Bug report
+description: Report something that isn't working
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug! Please **do not attach real
+        calendars, notes, or screenshots with personal data** — Sidekick is a
+        local-only app and reports are public.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you expect, and what happened instead?
+      placeholder: I expected ... but ...
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open Settings → ...
+        2. Click ...
+        3. See error
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Sidekick version
+      description: Shown in the popover footer and in About
+      placeholder: v0.3.0-alpha
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version
+      placeholder: macOS 26.x
+    validations:
+      required: true
+  - type: dropdown
+    id: llm
+    attributes:
+      label: Local LLM in use (optional)
+      options:
+        - None / calendar sync only
+        - Splash
+        - llama.cpp
+        - MLX
+        - LM Studio / Ollama
+        - Other OpenAI-compatible server
+    validations:
+      required: false
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant log lines (optional)
+      description: From `~/Library/Logs/Sidekick/sidekick.log` — paste only relevant lines, no personal data
+      render: text
+    validations:
+      required: false
