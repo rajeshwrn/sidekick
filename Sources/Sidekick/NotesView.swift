@@ -4,6 +4,7 @@ struct NotesView: View {
     @EnvironmentObject var state: AppState
     @State private var showAddSheet = false
     @State private var newNoteText = ""
+    @State private var showCompleted = false
 
     private var apps: [String] {
         var list = ["all"]
@@ -11,6 +12,12 @@ struct NotesView: View {
             list.append(app)
         }
         return list
+    }
+
+    /// Notes shown in the list: completed ones (all checklist items done)
+    /// are hidden until revealed, so finished business drops out of sight.
+    private var visibleNotes: [SidekickDB.NoteRow] {
+        showCompleted ? state.notes : state.activeNotes
     }
 
     var body: some View {
@@ -40,6 +47,21 @@ struct NotesView: View {
             }
             .padding(10)
 
+            if !state.completedNotes.isEmpty {
+                Button {
+                    withAnimation(.snappy) { showCompleted.toggle() }
+                } label: {
+                    Text(showCompleted
+                         ? "Hide \(state.completedNotes.count) completed"
+                         : "Show \(state.completedNotes.count) completed")
+                        .font(.caption)
+                }
+                .buttonStyle(.borderless)
+                .padding(.horizontal, 10)
+                .padding(.bottom, 4)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+
             Divider()
 
             if state.notifDBOK == false {
@@ -57,7 +79,7 @@ struct NotesView: View {
             }
 
             List {
-                ForEach(state.notes) { note in
+                ForEach(visibleNotes) { note in
                     NoteCard(note: note)
                         .contextMenu {
                             Button("Delete", role: .destructive) {
@@ -68,10 +90,12 @@ struct NotesView: View {
             }
             .listStyle(.inset)
             .overlay {
-                if state.notes.isEmpty {
+                if visibleNotes.isEmpty {
                     VStack(spacing: 8) {
                         Image(systemName: "note.text").font(.largeTitle).foregroundStyle(.secondary)
-                        Text("No notes yet.\nMessages captured from Teams/chat will appear here with AI summaries and checklists.")
+                        Text(state.notes.isEmpty
+                             ? "No notes yet.\nMessages captured from Teams/chat will appear here with AI summaries and checklists."
+                             : "All notes are completed — nice work!")
                             .font(.callout)
                             .foregroundStyle(.secondary)
                             .multilineTextAlignment(.center)

@@ -94,7 +94,9 @@ chat capture.
 
 - **Popover (menu-bar icon)** — *Plan*: today's remaining meetings; ‹ › to change day;
   Join / copy actions per row. *Notes*: captured & manual notes with tickable
-  checklists — done items stay out of the way until you reveal them; the trash
+  checklists — done items stay out of the way until you reveal them, and a note
+  disappears from the list once its whole checklist is done (a "Show N completed"
+  toggle brings finished notes back); the trash
   icon (or right-click) deletes a note, × deletes a single item. *Globe*: switch
   display timezone (add/remove zones in Settings → Display timezones; system
   time only by default).
