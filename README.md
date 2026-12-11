@@ -54,9 +54,16 @@
 
 ## Install
 
-**Requirements:** macOS 26+, Xcode Command Line Tools (Swift 6), Google & Microsoft 365
-calendars already signed in on the Mac. Optional: a local OpenAI-compatible LLM
-(e.g. `llama-server`, LM Studio) on `http://127.0.0.1:8000`.
+**Requirements:** macOS 26+, Google & Microsoft 365 calendars already signed in
+on the Mac. Optional: a local OpenAI-compatible LLM (Splash, llama.cpp, MLX,
+LM Studio, …) on `http://127.0.0.1:8000`.
+
+**Easiest:** download `Sidekick-0.2.0.zip` from
+[Releases](https://github.com/rajeshwrn/sidekick/releases), unzip, drag to
+Applications. The app is ad-hoc signed (not notarized), so on first launch
+right-click → **Open** (or `xattr -dr com.apple.quarantine /Applications/Sidekick.app`).
+
+**Or build from source** (needs Xcode Command Line Tools, Swift 6):
 
 ```sh
 git clone https://github.com/rajeshwrn/sidekick.git

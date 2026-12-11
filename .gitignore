@@ -11,4 +11,4 @@ AppIcon.png
 *.swp
 
 # Local scratch
-*.log
+*.logdist/
