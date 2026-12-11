@@ -31,7 +31,6 @@ cat > "$APP/Contents/Info.plist" <<'PLIST'
     <key>CFBundleShortVersionString</key><string>0.3.0-alpha</string>
     <key>CFBundleVersion</key><string>1</string>
     <key>LSMinimumSystemVersion</key><string>14.0</string>
-    <key>LSUIElement</key><true/>
     <key>NSHighResolutionCapable</key><true/>
     <key>NSCalendarsUsageDescription</key>
     <string>Sidekick reads your Google and Outlook calendars to mirror meetings and keep your availability in sync. Everything stays on this Mac.</string>
