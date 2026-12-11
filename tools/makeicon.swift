@@ -1,5 +1,7 @@
 // Generates AppIcon.png (1024x1024) for Sidekick: a macOS-style rounded
-// rectangle with an indigo→teal gradient and a white calendar-checkmark glyph.
+// rectangle with an indigo→teal gradient and the "sidekick pair" glyph —
+// two mirrored calendar cards (your calendar + its twin) with a check on
+// the front card.
 //
 // Run:  swift tools/makeicon.swift   (from the Sidekick/ directory)
 // Then: ./build.sh bundles the icon via AppIcon.iconset.
@@ -29,30 +31,35 @@ func makeIcon() -> NSImage {
                                atLocations: [0.0, 0.65], colorSpace: .deviceRGB)
     highlight?.draw(in: rect, angle: -90)
 
-    // --- Glyph: calendar with checkmark, white, centered ---
-    let glyphSize: CGFloat = 560
-    let config = NSImage.SymbolConfiguration(pointSize: glyphSize, weight: .medium)
-    if let symbol = NSImage(systemSymbolName: "calendar.badge.checkmark",
-                            accessibilityDescription: "Sidekick")?
-        .withSymbolConfiguration(config) {
-        // Tint the template symbol white.
-        let tinted = NSImage(size: symbol.size)
-        tinted.lockFocus()
-        symbol.draw(at: .zero, from: .zero, operation: .copy, fraction: 1.0)
-        NSColor.white.set()
-        NSRect(origin: .zero, size: symbol.size).fill(using: .sourceAtop)
-        tinted.unlockFocus()
+    // --- Glyph: the sidekick pair — two mirrored calendar cards ---
+    let cardW: CGFloat = 430, cardH: CGFloat = 470, cardR: CGFloat = 92
 
-        let shadow = NSShadow()
-        shadow.shadowColor = NSColor.black.withAlphaComponent(0.30)
-        shadow.shadowBlurRadius = 24
-        shadow.shadowOffset = NSSize(width: 0, height: -10)
-        shadow.set()
+    // Back card (the twin): translucent white, peeking out top-right.
+    let back = NSRect(x: 400, y: 330, width: cardW, height: cardH)
+    NSColor.white.withAlphaComponent(0.42).setFill()
+    NSBezierPath(roundedRect: back, xRadius: cardR, yRadius: cardR).fill()
 
-        let origin = NSPoint(x: (canvas - tinted.size.width) / 2,
-                             y: (canvas - tinted.size.height) / 2)
-        tinted.draw(at: origin, from: .zero, operation: .sourceOver, fraction: 1.0)
-    }
+    // Front card (yours): solid white with a soft drop shadow.
+    let front = NSRect(x: 210, y: 210, width: cardW, height: cardH)
+    let shadow = NSShadow()
+    shadow.shadowColor = NSColor.black.withAlphaComponent(0.28)
+    shadow.shadowBlurRadius = 28
+    shadow.shadowOffset = NSSize(width: 0, height: -12)
+    shadow.set()
+    NSColor.white.setFill()
+    NSBezierPath(roundedRect: front, xRadius: cardR, yRadius: cardR).fill()
+    NSShadow().set()  // clear shadow
+
+    // Check on the front card, deep-indigo stroke, round caps.
+    let check = NSBezierPath()
+    check.move(to: NSPoint(x: 318, y: 452))
+    check.line(to: NSPoint(x: 402, y: 368))
+    check.line(to: NSPoint(x: 542, y: 512))
+    check.lineWidth = 56
+    check.lineCapStyle = .round
+    check.lineJoinStyle = .round
+    NSColor(srgbRed: 0.30, green: 0.26, blue: 0.75, alpha: 1.0).setStroke()
+    check.stroke()
 
     image.unlockFocus()
     return image
