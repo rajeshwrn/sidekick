@@ -83,25 +83,26 @@ chat capture.
 
 ## Changing the local model
 
-Sidekick talks to **any OpenAI-compatible server** on your Mac — `llama-server`,
-LM Studio, Ollama, … The model powers note summaries, checklists and briefing
-walkthroughs. Calendar sync works fine without one.
+Sidekick talks to **any OpenAI-compatible server** on your Mac. The model powers
+note summaries, checklists and briefing walkthroughs — calendar sync works fine
+without one. Pick whichever engine you already run:
 
-1. Start a server, e.g. with llama.cpp:
+| Engine | Start it | Base URL |
+|---|---|---|
+| [Splash](https://github.com/incoai/splash) (Apple silicon, very low RAM) | `splash serve` | `http://127.0.0.1:8000` |
+| [llama.cpp](https://github.com/ggml-org/llama.cpp) | `llama-server -m ~/models/<model>.gguf --port 8000` | `http://127.0.0.1:8000` |
+| [MLX](https://github.com/ml-explore/mlx-lm) (Apple silicon) | `mlx_lm.server --model <org/model> --port 8000` | `http://127.0.0.1:8000` |
+| [LM Studio](https://lmstudio.ai) / [Ollama](https://ollama.com) | enable the local server in the app | `http://127.0.0.1:1234` / `http://127.0.0.1:11434` |
 
-   ```sh
-   llama-server -m ~/models/llama-3.1-8b-instruct.gguf --port 8000
-   ```
+Then in the app open **⋯ → Settings → Local model** and set:
 
-2. In the app open **⋯ → Settings → Local model** and set:
-   - **Base URL** — e.g. `http://127.0.0.1:8000`
-   - **Model** — the exact name your server reports (see `<base-url>/v1/models`)
-   - **Test connection** — green *Online* means Sidekick is ready.
+- **Base URL** — the address of your server (table above)
+- **Model** — the exact name your server reports (see `<base-url>/v1/models`)
+- **Test connection** — green *Online* means Sidekick is ready; the popover
+  footer dot mirrors this status.
 
-   The green dot in the popover footer mirrors this status.
-
-3. To switch models later (bigger context, faster quant, different server), just
-   edit the same two fields and re-test — no rebuild, no restart.
+To switch models later (bigger context, faster quant, different engine), just
+edit the same two fields and re-test — no rebuild, no restart.
 
 ## Privacy
 
