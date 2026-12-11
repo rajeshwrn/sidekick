@@ -1,18 +1,5 @@
 import SwiftUI
 
-private extension AppSettings {
-    /// Bridge for [String] <-> comma-separated text fields.
-    var watchedAppIDsString: String {
-        get { watchedAppIDs.joined(separator: ", ") }
-        set {
-            watchedAppIDs = newValue
-                .split(separator: ",")
-                .map { $0.trimmingCharacters(in: .whitespaces) }
-                .filter { !$0.isEmpty }
-        }
-    }
-}
-
 struct SettingsView: View {
     @EnvironmentObject var state: AppState
     @State private var showTZSheet = false
@@ -165,18 +152,35 @@ struct SettingsView: View {
                         .font(.callout)
                     Button("Open Privacy…") { state.openSystemSettings() }
                 }
-                TextField("Watched app IDs",
-                          text: Binding(
-                              get: { state.settings.watchedAppIDs.joined(separator: ", ") },
-                              set: { newValue in
-                                  state.settings.watchedAppIDs = newValue
-                                      .split(separator: ",")
-                                      .map { $0.trimmingCharacters(in: .whitespaces) }
-                                      .filter { !$0.isEmpty }
-                                  state.persist()
-                              }),
-                          prompt: Text("bundle IDs, comma-separated"))
-                Text("Defaults: com.microsoft.teams2 (Teams), com.microsoft.edgemac (Edge / GChat PWA), com.google.Chrome, com.brave.Browser.")
+                Menu {
+                    ForEach(state.installedApps) { app in
+                        Button {
+                            state.toggleWatchedApp(app.bundleID)
+                        } label: {
+                            Label {
+                                Text(app.name)
+                            } icon: {
+                                if state.settings.watchedAppIDs.contains(app.bundleID) {
+                                    Image(systemName: "checkmark")
+                                }
+                            }
+                        }
+                    }
+                } label: {
+                    HStack(spacing: 6) {
+                        Label("Watched apps (\(state.settings.watchedAppIDs.count))",
+                              systemImage: "app.badge.checkmark")
+                        Spacer()
+                        Text(watchedSummary)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .lineLimit(1)
+                    }
+                    .contentShape(Rectangle())
+                }
+                .menuIndicator(.hidden)
+                .help("Pick which apps' notifications Sidekick captures")
+                Text("Sidekick reads notifications locally and only keeps messages from the apps you watch. Defaults: Teams, Edge, Chrome, Brave — preselected when installed.")
                     .font(.caption).foregroundStyle(.secondary)
             }
 
@@ -222,8 +226,22 @@ struct SettingsView: View {
         }
         .formStyle(.grouped)
         .onAppear {
+            if state.installedApps.isEmpty { state.scanInstalledApps() }
             if state.llmModels.isEmpty { Task { await state.refreshModels() } }
         }
+    }
+
+    // MARK: - Watched apps
+
+    /// Short caption for the Watched-apps picker: friendly names of what is
+    /// currently watched, e.g. "Teams, Chrome +2 more".
+    private var watchedSummary: String {
+        let names = state.settings.watchedAppIDs.map { id in
+            state.installedApps.first(where: { $0.bundleID == id })?.name ?? id
+        }
+        guard !names.isEmpty else { return "none" }
+        if names.count <= 2 { return names.joined(separator: ", ") }
+        return names.prefix(2).joined(separator: ", ") + " +\(names.count - 2) more"
     }
 
     // MARK: - Bindings
