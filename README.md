@@ -102,8 +102,10 @@ chat capture.
   time only by default).
 - **Main window** — full timeline, sync status & log, notes manager, settings.
 - **Footer ⋯ menu** — sync now, run morning/evening briefings, open the main window.
-- **Settings** — model dropdown + editable base URL, walkthrough schedule,
-  timezone list, local-data cleanup (default retention: 30 days), launch at login.
+- **Settings** — model dropdown + editable base URL, walkthrough schedule with
+  time pickers (saved on change), timezone chips, watched-apps picker listing
+  the apps installed on your Mac, local-data cleanup (default retention: 30
+  days), launch at login.
 
 ## Changing the local model
 

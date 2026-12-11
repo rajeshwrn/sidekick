@@ -48,6 +48,15 @@ final class AppState: ObservableObject {
     @Published var llmModels: [String] = []
     @Published var notifDBOK: Bool? = nil
 
+    /// Apps installed on this Mac, offered by the "Watched apps" picker in
+    /// Settings. Scanned once when the settings window first appears.
+    struct InstalledApp: Identifiable, Hashable {
+        var id: String { bundleID }
+        let bundleID: String
+        let name: String
+    }
+    @Published var installedApps: [InstalledApp] = []
+
     @Published var setupSheetPresented = false
     @Published var pendingFocusDay: Int? = nil
 
@@ -594,6 +603,52 @@ final class AppState: ObservableObject {
     }
 
     // MARK: - Misc helpers
+
+    /// Scans the standard app folders for installed .app bundles and exposes
+    /// them (name + bundle ID) to the Watched-apps picker. Watched IDs that
+    /// aren't installed stay in the list so the configuration is never lost.
+    func scanInstalledApps() {
+        let fm = FileManager.default
+        var dirs = [
+            URL(fileURLWithPath: "/Applications"),
+            URL(fileURLWithPath: "/Applications/Utilities"),
+            fm.homeDirectoryForCurrentUser.appendingPathComponent("Applications"),
+            URL(fileURLWithPath: "/System/Applications"),
+            URL(fileURLWithPath: "/System/Applications/Utilities"),
+        ]
+        var seen = Set<String>()
+        var list: [InstalledApp] = []
+        for dir in dirs {
+            guard let items = try? fm.contentsOfDirectory(at: dir,
+                                                          includingPropertiesForKeys: nil) else { continue }
+            for url in items where url.pathExtension == "app" {
+                guard let bundle = Bundle(url: url),
+                      let bundleID = bundle.bundleIdentifier,
+                      !seen.contains(bundleID) else { continue }
+                seen.insert(bundleID)
+                let name = (bundle.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String)
+                    ?? url.deletingPathExtension().lastPathComponent
+                list.append(InstalledApp(bundleID: bundleID, name: name))
+            }
+        }
+        for watchedID in settings.watchedAppIDs where !seen.contains(watchedID) {
+            seen.insert(watchedID)
+            list.append(InstalledApp(bundleID: watchedID, name: watchedID))
+        }
+        installedApps = list.sorted {
+            $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending
+        }
+    }
+
+    /// Toggles a bundle ID in the watched-app list (Settings → Chat capture).
+    func toggleWatchedApp(_ bundleID: String) {
+        if let i = settings.watchedAppIDs.firstIndex(of: bundleID) {
+            settings.watchedAppIDs.remove(at: i)
+        } else {
+            settings.watchedAppIDs.append(bundleID)
+        }
+        persist()
+    }
 
     func openSystemSettings() {
         if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles") {
