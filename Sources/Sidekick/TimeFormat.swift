@@ -1,36 +1,20 @@
 import Foundation
 
 // ---------------------------------------------------------------------------
-// Display-timezone helpers. The menu popover can show all times (and compute
-// day boundaries) in UTC, India, Germany, Portugal or system local time.
+// Display-timezone helpers. The menu popover shows times (and computes day
+// boundaries) in one of the zones the user enabled in Settings; "" is the
+// system local zone and is always available as a default.
 // ---------------------------------------------------------------------------
 
-enum DisplayTZ: String, CaseIterable, Identifiable {
-    case local = ""
-    case utc = "UTC"
-    case india = "Asia/Kolkata"
-    case germany = "Europe/Berlin"
-    case portugal = "Europe/Lisbon"
-
-    var id: String { rawValue }
-
-    var title: String {
-        switch self {
-        case .local:    return "System time"
-        case .utc:      return "UTC"
-        case .india:    return "India"
-        case .germany:  return "Germany"
-        case .portugal: return "Portugal"
-        }
-    }
+struct TZOption: Identifiable, Hashable {
+    /// "" = system local; otherwise an IANA identifier such as "Asia/Kolkata".
+    let id: String
 
     /// nil means "system local".
-    var zone: TimeZone? {
-        rawValue.isEmpty ? nil : TimeZone(identifier: rawValue)
-    }
+    var zone: TimeZone? { id.isEmpty ? nil : TimeZone(identifier: id) }
 
-    static func match(_ id: String) -> DisplayTZ {
-        allCases.first { $0.rawValue == id } ?? .local
+    var title: String {
+        id.isEmpty ? "System time" : id
     }
 
     /// Short zone abbreviation for right now, e.g. "IST", "UTC", "CET".
@@ -39,6 +23,13 @@ enum DisplayTZ: String, CaseIterable, Identifiable {
         f.dateFormat = "zzz"
         f.timeZone = zone ?? .current
         return f.string(from: Date())
+    }
+
+    static let system = TZOption(id: "")
+
+    /// Human-friendly label for an identifier (used in Settings + pickers).
+    static func label(for id: String) -> String {
+        id.isEmpty ? "System time" : id
     }
 }
 

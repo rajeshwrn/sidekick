@@ -22,6 +22,9 @@ struct AppSettings: Codable {
     // Display timezone for the menu popover ("": system local; or a
     // TimeZone identifier such as UTC / Asia/Kolkata / Europe/Berlin)
     var displayTimeZone: String = ""
+    // Zones the user enabled in the popover switcher ("" = system local).
+    // Default: system time only; more can be added/removed in Settings.
+    var tzOptions: [String] = [""]
 
     // Notification capture (Teams / browser chat PWAs / ...)
     var notifyPollSec: Int = 30
@@ -58,6 +61,13 @@ struct SettingsStore {
         if s.syncIntervalSec < 30 { s.syncIntervalSec = defaults.syncIntervalSec }
         if s.notifyPollSec < 10 { s.notifyPollSec = defaults.notifyPollSec }
         if s.blockerTemplate.isEmpty { s.blockerTemplate = defaults.blockerTemplate }
+        // Timezone migration: seed the option list; keep a previously selected
+        // zone visible so an upgrade never hides the user's choice.
+        if s.tzOptions.isEmpty { s.tzOptions = [""] }
+        if !s.tzOptions.contains(s.displayTimeZone) {
+            s.tzOptions.append(s.displayTimeZone)
+            if s.tzOptions.count > 1 && s.tzOptions.first != "" { s.tzOptions.insert("", at: 0) }
+        }
         return s
     }
 

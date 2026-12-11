@@ -58,7 +58,17 @@ final class AppState: ObservableObject {
     @Published var menuDayRows: [MeetingRow] = []
     @Published var tzTick = 0                         // bumped when display tz changes
 
-    var displayTZ: DisplayTZ { DisplayTZ.match(settings.displayTimeZone) }
+    /// Zones enabled in the popover switcher (settings-managed; default: system).
+    var tzOptionsList: [TZOption] { settings.tzOptions.map { TZOption(id: $0) } }
+
+    /// The zone currently used for display; falls back to system local when the
+    /// stored id is no longer enabled.
+    var displayTZ: TZOption {
+        let id = settings.tzOptions.contains(settings.displayTimeZone)
+            ? settings.displayTimeZone
+            : TZOption.system.id
+        return TZOption(id: id)
+    }
     var menuFmt: DayFmt { DayFmt(timeZone: displayTZ.zone) }
 
     var selectedRows: [MeetingRow] { selectedDay == 0 ? todayRows : tomorrowRows }
@@ -263,10 +273,29 @@ final class AppState: ObservableObject {
         loadMenuDayRows()
     }
 
-    func setDisplayTimeZone(_ tz: DisplayTZ) {
-        settings.displayTimeZone = tz.rawValue
+    func setDisplayTimeZone(_ id: String) {
+        settings.displayTimeZone = id
         persist()
         tzTick += 1
+        jumpMenuToToday()
+    }
+
+    // MARK: - Timezone list management (Settings)
+
+    func addTZOption(_ id: String) {
+        guard !settings.tzOptions.contains(id) else { return }
+        settings.tzOptions.append(id)
+        persist()
+    }
+
+    func removeTZOption(_ id: String) {
+        guard settings.tzOptions.count > 1 else { return }   // keep at least one zone
+        settings.tzOptions.removeAll { $0 == id }
+        if settings.displayTimeZone == id || !settings.tzOptions.contains(settings.displayTimeZone) {
+            settings.displayTimeZone = settings.tzOptions.first ?? TZOption.system.id
+            tzTick += 1
+        }
+        persist()
         jumpMenuToToday()
     }
 
