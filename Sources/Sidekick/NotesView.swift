@@ -120,6 +120,10 @@ struct NoteCard: View {
     let note: SidekickDB.NoteRow
     @EnvironmentObject var state: AppState
     @State private var expanded = false
+    @State private var showDone = false
+
+    private var pendingItems: [SidekickDB.CheckItem] { note.checklist.filter { !$0.done } }
+    private var doneItems: [SidekickDB.CheckItem] { note.checklist.filter { $0.done } }
 
     private var appName: String {
         if note.appID == "manual" { return "Manual" }
@@ -150,6 +154,15 @@ struct NoteCard: View {
                 if !note.actionable {
                     Text("raw").font(.caption2).foregroundStyle(.tertiary)
                 }
+                Button(role: .destructive) {
+                    state.deleteNote(Int64(note.id))
+                } label: {
+                    Image(systemName: "trash")
+                        .font(.caption)
+                }
+                .buttonStyle(.borderless)
+                .foregroundStyle(.secondary)
+                .help("Delete note")
             }
 
             Text(note.summary)
@@ -158,17 +171,26 @@ struct NoteCard: View {
 
             if !note.checklist.isEmpty {
                 VStack(alignment: .leading, spacing: 2) {
-                    ForEach(note.checklist) { item in
-                        Toggle(isOn: Binding(
-                            get: { item.done },
-                            set: { state.setChecklistDone(item.id, done: $0) }
-                        )) {
-                            Text(item.text)
-                                .font(.caption)
-                                .strikethrough(item.done)
-                                .foregroundStyle(item.done ? .secondary : .primary)
+                    // Done items stay out of the list until revealed.
+                    ForEach(pendingItems) { item in
+                        ChecklistRow(item: item)
+                    }
+                    if !doneItems.isEmpty {
+                        Button {
+                            withAnimation(.snappy) { showDone.toggle() }
+                        } label: {
+                            Text(showDone
+                                 ? "Hide \(doneItems.count) done"
+                                 : "Show \(doneItems.count) done")
+                                .font(.caption2)
                         }
-                        .toggleStyle(.checkbox)
+                        .buttonStyle(.borderless)
+                        .foregroundStyle(.secondary)
+                        if showDone {
+                            ForEach(doneItems) { item in
+                                ChecklistRow(item: item)
+                            }
+                        }
                     }
                 }
             }
@@ -192,5 +214,35 @@ struct NoteCard: View {
             }
         }
         .padding(.vertical, 4)
+    }
+}
+
+/// One checklist line: tickable text + delete button.
+private struct ChecklistRow: View {
+    let item: SidekickDB.CheckItem
+    @EnvironmentObject var state: AppState
+
+    var body: some View {
+        HStack(spacing: 4) {
+            Toggle(isOn: Binding(
+                get: { item.done },
+                set: { state.setChecklistDone(item.id, done: $0) }
+            )) {
+                Text(item.text)
+                    .font(.caption)
+                    .strikethrough(item.done)
+                    .foregroundStyle(item.done ? .secondary : .primary)
+            }
+            .toggleStyle(.checkbox)
+            Button {
+                state.deleteChecklistItem(item.id)
+            } label: {
+                Image(systemName: "xmark")
+                    .font(.caption2)
+            }
+            .buttonStyle(.borderless)
+            .foregroundStyle(.tertiary)
+            .help("Delete item")
+        }
     }
 }

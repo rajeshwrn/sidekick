@@ -237,6 +237,10 @@ final class SidekickDB {
         run("UPDATE checklist SET done = ? WHERE id = ?", [done ? 1 : 0, id])
     }
 
+    func deleteChecklistItem(_ id: Int) {
+        run("DELETE FROM checklist WHERE id = ?", [id])
+    }
+
     func deleteNote(_ id: Int64) {
         run("DELETE FROM checklist WHERE note_id = ?", [id])
         run("DELETE FROM notes WHERE id = ?", [id])

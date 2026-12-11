@@ -94,8 +94,10 @@ chat capture.
 
 - **Popover (menu-bar icon)** — *Plan*: today's remaining meetings; ‹ › to change day;
   Join / copy actions per row. *Notes*: captured & manual notes with tickable
-  checklists; right-click to delete. *Globe*: switch display timezone (add/remove
-  zones in Settings → Display timezones; system time only by default).
+  checklists — done items stay out of the way until you reveal them; the trash
+  icon (or right-click) deletes a note, × deletes a single item. *Globe*: switch
+  display timezone (add/remove zones in Settings → Display timezones; system
+  time only by default).
 - **Main window** — full timeline, sync status & log, notes manager, settings.
 - **Footer ⋯ menu** — sync now, run morning/evening briefings, open the main window.
 
