@@ -546,6 +546,11 @@ final class AppState: ObservableObject {
         refreshNotes()
     }
 
+    func deleteChecklistItem(_ itemID: Int) {
+        db.deleteChecklistItem(itemID)
+        refreshNotes()
+    }
+
     func setChecklistDone(_ itemID: Int, done: Bool) {
         db.setChecklistDone(itemID, done: done)
         // Keep published state consistent without a full reload cost
