@@ -299,7 +299,7 @@ struct MenuView: View {
                 .buttonStyle(.borderless)
                 .keyboardShortcut("q")
 
-            Text("v0.2.0").font(.caption2).foregroundStyle(.quaternary)
+            Text("v0.2.0-alpha").font(.caption2).foregroundStyle(.quaternary)
         }
     }
 }

@@ -124,6 +124,6 @@ by the 60 s meetings loop while the popover is open.
 
 ## Version history
 
-- **0.2.0** — popover redesign (fixed-size panel, Plan/Notes tabs, timezone
+- **0.2.0-alpha** — popover redesign (fixed-size panel, Plan/Notes tabs, timezone
   switcher, next-events plan), display-timezone support, briefing ordering fix.
 - **0.1.0** — first release: mirror sync, walkthroughs, notification capture.
