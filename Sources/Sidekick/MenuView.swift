@@ -327,19 +327,12 @@ struct MenuView: View {
                     .keyboardShortcut("q")
             }
 
-            // Credit row: author, GitHub, license, version.
+            // Credit row: AI attribution, license, version.
             HStack(spacing: 6) {
-                Text("Made by Rajeshwaran R")
+                Image(systemName: "sparkles").font(.caption2).foregroundStyle(.tertiary)
+                Text("Made with AI")
                     .font(.caption2)
                     .foregroundStyle(.tertiary)
-                Button {
-                    NSWorkspace.shared.open(URL(string: "https://github.com/rajeshwrn")!)
-                } label: {
-                    Image(systemName: "link").font(.caption2)
-                        .foregroundStyle(.tertiary)
-                }
-                .buttonStyle(.borderless)
-                .help("github.com/rajeshwrn")
                 Text("·").font(.caption2).foregroundStyle(.quaternary)
                 Text("MIT licensed")
                     .font(.caption2)

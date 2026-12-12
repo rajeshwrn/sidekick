@@ -34,7 +34,8 @@ struct MainView: View {
                     .font(.caption2)
                     .foregroundStyle(.secondary)
                 Text("·").foregroundStyle(.quaternary)
-                Text("Made by Rajeshwaran R")
+                Image(systemName: "sparkles").font(.caption2).foregroundStyle(.tertiary)
+                Text("Made with AI")
                     .font(.caption2)
                     .foregroundStyle(.tertiary)
                 Button {
