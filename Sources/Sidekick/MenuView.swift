@@ -72,7 +72,11 @@ struct MenuView: View {
     // MARK: - Header
 
     private var header: some View {
-        HStack(spacing: 6) {
+        HStack(spacing: 7) {
+            Image(nsImage: NSApp.applicationIconImage)
+                .resizable()
+                .frame(width: 20, height: 20)
+                .clipShape(RoundedRectangle(cornerRadius: 5, style: .continuous))
             Text("Sidekick").font(.headline)
             Spacer()
             timezoneButton
@@ -280,17 +284,18 @@ struct MenuView: View {
     // MARK: - Footer
 
     private var footer: some View {
-        HStack(spacing: 8) {
-            Circle()
-                .fill(state.llmOK == true ? Color.green : (state.llmOK == false ? Color.red : Color.gray))
-                .frame(width: 7, height: 7)
-            Text(state.llmOK == true ? "Model online" : (state.llmOK == false ? "Model offline" : "Checking…"))
-                .font(.caption2)
-                .foregroundStyle(.secondary)
+        VStack(alignment: .leading, spacing: 5) {
+            HStack(spacing: 8) {
+                Circle()
+                    .fill(state.llmOK == true ? Color.green : (state.llmOK == false ? Color.red : Color.gray))
+                    .frame(width: 7, height: 7)
+                Text(state.llmOK == true ? "Model online" : (state.llmOK == false ? "Model offline" : "Checking…"))
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
 
-            Spacer()
+                Spacer()
 
-            Menu {
+                Menu {
                 Button("Sync calendars now") {
                     Task { await state.syncNow(manual: true) }
                 }
@@ -308,20 +313,42 @@ struct MenuView: View {
                     NSApp.activate(ignoringOtherApps: true)
                 }
                 .keyboardShortcut("o", modifiers: [.command, .shift])
-            } label: {
-                Image(systemName: "ellipsis.circle").font(.body)
-                    .foregroundStyle(.secondary)
+                } label: {
+                    Image(systemName: "ellipsis.circle").font(.body)
+                        .foregroundStyle(.secondary)
+                }
+                .menuStyle(.borderlessButton)
+                .fixedSize()
+                .help("Sync, briefings, open main window")
+
+                Button("Quit") { NSApp.terminate(nil) }
+                    .font(.caption)
+                    .buttonStyle(.borderless)
+                    .keyboardShortcut("q")
             }
-            .menuStyle(.borderlessButton)
-            .fixedSize()
-            .help("Sync, briefings, open main window")
 
-            Button("Quit") { NSApp.terminate(nil) }
-                .font(.caption)
+            // Credit row: author, GitHub, license, version.
+            HStack(spacing: 6) {
+                Text("Made by Rajeshwaran R")
+                    .font(.caption2)
+                    .foregroundStyle(.tertiary)
+                Button {
+                    NSWorkspace.shared.open(URL(string: "https://github.com/rajeshwrn")!)
+                } label: {
+                    Image(systemName: "link").font(.caption2)
+                        .foregroundStyle(.tertiary)
+                }
                 .buttonStyle(.borderless)
-                .keyboardShortcut("q")
+                .help("github.com/rajeshwrn")
+                Text("·").font(.caption2).foregroundStyle(.quaternary)
+                Text("MIT licensed")
+                    .font(.caption2)
+                    .foregroundStyle(.tertiary)
 
-            Text("v0.3.0-alpha").font(.caption2).foregroundStyle(.quaternary)
+                Spacer()
+
+                Text("v0.3.0-alpha").font(.caption2).foregroundStyle(.quaternary)
+            }
         }
     }
 }

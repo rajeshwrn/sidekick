@@ -106,7 +106,10 @@ chat capture.
 - **Settings** — model dropdown + editable base URL, walkthrough schedule with
   time pickers (saved on change), timezone chips, watched-apps picker listing
   the apps installed on your Mac, local-data cleanup (default retention: 30
-  days), launch at login.
+  days), launch at login, and an **About** section (app icon, version, GitHub
+  link, MIT license).
+- **Credits** — the popover footer and the main window's bottom bar show
+  "Made by Rajeshwaran R" with a GitHub link and the MIT license line.
 
 ## Changing the local model
 

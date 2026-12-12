@@ -1,4 +1,5 @@
 import SwiftUI
+import AppKit
 
 struct SettingsView: View {
     @EnvironmentObject var state: AppState
@@ -222,6 +223,49 @@ struct SettingsView: View {
                     }
                 }
                 Text("Logs: ~/Library/Logs/Sidekick/sidekick.log").font(.caption).foregroundStyle(.tertiary)
+            }
+
+            Section("About") {
+                HStack(spacing: 12) {
+                    Image(nsImage: NSApp.applicationIconImage)
+                        .resizable()
+                        .frame(width: 44, height: 44)
+                        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Sidekick").font(.headline)
+                        Text("v0.3.0-alpha · your calendars, perfectly in sync — entirely on your Mac")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                    Spacer()
+                    Button {
+                        NSWorkspace.shared.open(URL(string: "https://github.com/rajeshwrn/sidekick")!)
+                    } label: {
+                        Label("GitHub", systemImage: "link")
+                    }
+                }
+                HStack {
+                    Text("Made by Rajeshwaran R")
+                        .font(.callout)
+                    Spacer()
+                    Button {
+                        NSWorkspace.shared.open(URL(string: "https://github.com/rajeshwrn")!)
+                    } label: {
+                        Text("github.com/rajeshwrn").font(.caption)
+                    }
+                    .buttonStyle(.link)
+                }
+                HStack {
+                    Text("Licensed under the MIT License")
+                        .font(.callout)
+                    Spacer()
+                    Button {
+                        NSWorkspace.shared.open(URL(string: "https://github.com/rajeshwrn/sidekick/blob/main/LICENSE")!)
+                    } label: {
+                        Text("View license").font(.caption)
+                    }
+                    .buttonStyle(.link)
+                }
             }
         }
         .formStyle(.grouped)

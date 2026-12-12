@@ -6,19 +6,52 @@ struct MainView: View {
     @State private var selectedTab = 0
 
     var body: some View {
-        TabView(selection: $selectedTab) {
-            TimelineView()
-                .tabItem { Label("Timeline", systemImage: "calendar") }
-                .tag(0)
-            SyncView()
-                .tabItem { Label("Sync", systemImage: "arrow.triangle.2.circlepath") }
-                .tag(1)
-            NotesView()
-                .tabItem { Label("Notes", systemImage: "note.text") }
-                .tag(2)
-            SettingsView()
-                .tabItem { Label("Settings", systemImage: "gearshape") }
-                .tag(3)
+        VStack(spacing: 0) {
+            TabView(selection: $selectedTab) {
+                TimelineView()
+                    .tabItem { Label("Timeline", systemImage: "calendar") }
+                    .tag(0)
+                SyncView()
+                    .tabItem { Label("Sync", systemImage: "arrow.triangle.2.circlepath") }
+                    .tag(1)
+                NotesView()
+                    .tabItem { Label("Notes", systemImage: "note.text") }
+                    .tag(2)
+                SettingsView()
+                    .tabItem { Label("Settings", systemImage: "gearshape") }
+                    .tag(3)
+            }
+
+            Divider()
+
+            // Slim credit bar: author, GitHub, license, version.
+            HStack(spacing: 6) {
+                Image(nsImage: NSApp.applicationIconImage)
+                    .resizable()
+                    .frame(width: 14, height: 14)
+                    .clipShape(RoundedRectangle(cornerRadius: 3.5, style: .continuous))
+                Text("Sidekick v0.3.0-alpha")
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+                Text("·").foregroundStyle(.quaternary)
+                Text("Made by Rajeshwaran R")
+                    .font(.caption2)
+                    .foregroundStyle(.tertiary)
+                Button {
+                    NSWorkspace.shared.open(URL(string: "https://github.com/rajeshwrn/sidekick")!)
+                } label: {
+                    Text("GitHub").font(.caption2)
+                }
+                .buttonStyle(.link)
+                Text("·").foregroundStyle(.quaternary)
+                Text("MIT licensed · 100% local")
+                    .font(.caption2)
+                    .foregroundStyle(.tertiary)
+            }
+            .padding(.horizontal, 12)
+            .padding(.vertical, 6)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Color(nsColor: .windowBackgroundColor))
         }
         .sheet(isPresented: $state.setupSheetPresented) {
             SetupView()
