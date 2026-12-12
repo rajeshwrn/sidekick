@@ -128,7 +128,9 @@ by the 60 s meetings loop while the popover is open.
   from `/v1/models` + editable base URL, notes delete + hidden done items +
   completed notes hidden (with reveal toggle), local-data auto-cleanup (default
   30-day retention), sidekick-pair app & menu-bar icons, OG meta + favicon for
-  link previews, Settings restyled to match the mock, Dock icon (no LSUIElement).
+  link previews, Settings restyled to match the mock, Dock icon (no LSUIElement),
+  schedule time pickers, watched-apps dropdown from installed apps, design polish
+  (app icon in popover header & About, author/GitHub/MIT footer credits).
 - **0.2.0-alpha** — popover redesign (fixed-size panel, Plan/Notes tabs, timezone
   switcher, next-events plan), display-timezone support, briefing ordering fix.
 - **0.1.0** — first release: mirror sync, walkthroughs, notification capture.
