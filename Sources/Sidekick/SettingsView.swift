@@ -245,13 +245,14 @@ struct SettingsView: View {
                     }
                 }
                 HStack {
-                    Text("Made by Rajeshwaran R")
+                    Label("Made with AI", systemImage: "sparkles")
                         .font(.callout)
+                        .foregroundStyle(.secondary)
                     Spacer()
                     Button {
-                        NSWorkspace.shared.open(URL(string: "https://github.com/rajeshwrn")!)
+                        NSWorkspace.shared.open(URL(string: "https://github.com/rajeshwrn/sidekick")!)
                     } label: {
-                        Text("github.com/rajeshwrn").font(.caption)
+                        Text("github.com/rajeshwrn/sidekick").font(.caption)
                     }
                     .buttonStyle(.link)
                 }

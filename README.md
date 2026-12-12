@@ -108,8 +108,8 @@ chat capture.
   the apps installed on your Mac, local-data cleanup (default retention: 30
   days), launch at login, and an **About** section (app icon, version, GitHub
   link, MIT license).
-- **Credits** — the popover footer and the main window's bottom bar show
-  "Made by Rajeshwaran R" with a GitHub link and the MIT license line.
+- **Credits** — the popover footer and the main window's bottom bar carry a
+  "✨ Made with AI" line and the MIT license note.
 
 ## Changing the local model
 
